@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
+import Link from "next/link";
 import { HardwareSelector } from "@/components/HardwareSelector";
 import { FilterBar } from "@/components/FilterBar";
 import { ModelGrid } from "@/components/ModelGrid";
@@ -49,11 +50,6 @@ export default function Home() {
     return sortModels(searched, sortStrategy);
   }, [selectedHardware, selectedCapabilities, sortStrategy, searchQuery]);
 
-  // Reset to page 1 when filters change
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedHardwareId, selectedCapabilities, sortStrategy, searchQuery]);
-
   // Pagination
   const totalPages = Math.ceil(compatibleModels.length / ITEMS_PER_PAGE);
   const paginatedModels = useMemo(() => {
@@ -67,6 +63,22 @@ export default function Home() {
         ? prev.filter((c) => c !== capability)
         : [...prev, capability]
     );
+    setCurrentPage(1);
+  };
+
+  const handleHardwareSelect = (id: string) => {
+    setSelectedHardwareId(id);
+    setCurrentPage(1);
+  };
+
+  const handleSortChange = (strategy: SortStrategy) => {
+    setSortStrategy(strategy);
+    setCurrentPage(1);
+  };
+
+  const handleSearchChange = (query: string) => {
+    setSearchQuery(query);
+    setCurrentPage(1);
   };
 
   const handlePageChange = (page: number) => {
@@ -98,6 +110,12 @@ export default function Home() {
               </p>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-xs text-zinc-500">
+              <Link
+                href="/pricing"
+                className="px-2 py-1 rounded-md bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 hover:bg-cyan-500/15 transition-colors"
+              >
+                Pricing
+              </Link>
               <span className="px-2 py-1 rounded-md bg-[#141419] border border-[#1f1f28]">
                 {models.length} models
               </span>
@@ -119,7 +137,7 @@ export default function Home() {
           <HardwareSelector
             hardware={hardware}
             selectedId={selectedHardwareId}
-            onSelect={setSelectedHardwareId}
+            onSelect={handleHardwareSelect}
           />
         </div>
 
@@ -198,7 +216,7 @@ export default function Home() {
             <div className="flex-1">
               <SearchInput
                 value={searchQuery}
-                onChange={setSearchQuery}
+                onChange={handleSearchChange}
                 placeholder="Search models by name, family, or capability..."
               />
             </div>
@@ -215,7 +233,7 @@ export default function Home() {
             selectedCapabilities={selectedCapabilities}
             onCapabilityToggle={handleCapabilityToggle}
             sortStrategy={sortStrategy}
-            onSortChange={setSortStrategy}
+            onSortChange={handleSortChange}
             modelCount={compatibleModels.length}
           />
         </div>

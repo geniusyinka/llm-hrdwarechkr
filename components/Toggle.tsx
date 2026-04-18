@@ -11,15 +11,15 @@ export function Toggle({ enabled, onChange, label, description }: ToggleProps) {
   return (
     <div className="flex items-center justify-between gap-4">
       <div className="flex flex-col">
-        <span className="text-sm font-medium text-zinc-200">{label}</span>
+        <span className="text-sm font-medium text-[var(--foreground)]">{label}</span>
         {description && (
-          <span className="text-xs text-zinc-500">{description}</span>
+          <span className="text-xs text-[var(--muted)]">{description}</span>
         )}
       </div>
       <button
         type="button"
         onClick={() => onChange(!enabled)}
-        className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-[#0c0c0f] ${
+        className={`relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-[var(--foreground)]/30 focus:ring-offset-2 focus:ring-offset-[var(--background)] ${
           enabled ? "toggle-track-active" : "toggle-track"
         }`}
         role="switch"

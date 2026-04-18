@@ -5,28 +5,16 @@ interface MemoryBarProps {
 }
 
 export function MemoryBar({ usagePercent, usedGB, totalGB }: MemoryBarProps) {
-  // Determine color based on usage
-  let barColor: string;
-  let textColor: string;
-  if (usagePercent < 50) {
-    barColor = "bg-emerald-500";
-    textColor = "text-emerald-400";
-  } else if (usagePercent < 75) {
-    barColor = "bg-cyan-500";
-    textColor = "text-cyan-400";
-  } else if (usagePercent < 90) {
-    barColor = "bg-amber-500";
-    textColor = "text-amber-400";
-  } else {
-    barColor = "bg-rose-500";
-    textColor = "text-rose-400";
-  }
+  // Editorial palette: ink for safe, accent only when usage is critical (>=90%)
+  const isCritical = usagePercent >= 90;
+  const barColor = isCritical ? "bg-[var(--accent)]" : "bg-[var(--foreground)]";
+  const textColor = isCritical ? "text-[var(--accent)]" : "text-[var(--foreground)]";
 
   return (
     <div className="w-full">
       <div className="flex justify-between text-xs mb-1.5">
         <span className={`font-mono font-medium ${textColor}`}>{usedGB.toFixed(1)} GB</span>
-        <span className="text-zinc-600">{totalGB} GB</span>
+        <span className="text-[var(--muted-2)]">{totalGB} GB</span>
       </div>
       <div className="memory-bar-track h-2">
         <div

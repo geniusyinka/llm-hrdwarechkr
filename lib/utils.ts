@@ -1,5 +1,9 @@
 import { SpeedTier } from "./types";
 
+const NEUTRAL = { color: "text-[var(--foreground)]", bgColor: "bg-transparent" };
+const ACCENT = { color: "text-[var(--accent)]", bgColor: "bg-transparent" };
+const MUTED = { color: "text-[var(--muted)]", bgColor: "bg-transparent" };
+
 // Format memory in GB with appropriate precision
 export function formatMemory(gb: number): string {
   if (gb < 1) {
@@ -19,7 +23,7 @@ export function formatSpeed(tps: number): string {
   return `${tps.toFixed(1)} t/s`;
 }
 
-// Get speed tier display info
+// Speed tier display info — editorial: typographic, single accent for fast.
 export function getSpeedTierInfo(tier: SpeedTier): {
   label: string;
   color: string;
@@ -27,93 +31,30 @@ export function getSpeedTierInfo(tier: SpeedTier): {
 } {
   switch (tier) {
     case "fast":
-      return {
-        label: "Fast",
-        color: "text-emerald-400",
-        bgColor: "bg-emerald-500/10",
-      };
+      return { label: "Fast", ...ACCENT };
     case "good":
-      return {
-        label: "Good",
-        color: "text-cyan-400",
-        bgColor: "bg-cyan-500/10",
-      };
+      return { label: "Good", ...NEUTRAL };
     case "slow":
-      return {
-        label: "Slow",
-        color: "text-amber-400",
-        bgColor: "bg-amber-500/10",
-      };
+      return { label: "Slow", ...MUTED };
     case "very-slow":
-      return {
-        label: "Very Slow",
-        color: "text-rose-400",
-        bgColor: "bg-rose-500/10",
-      };
+      return { label: "Very Slow", ...MUTED };
   }
 }
 
-// Get family badge color (dark theme optimized)
-export function getFamilyColor(family: string): {
+// Family — all neutral. Differentiation belongs to typography, not color.
+export function getFamilyColor(_family: string): {
   color: string;
   bgColor: string;
 } {
-  const colors: Record<string, { color: string; bgColor: string }> = {
-    Qwen: { color: "text-violet-400", bgColor: "bg-violet-500/15" },
-    Llama: { color: "text-blue-400", bgColor: "bg-blue-500/15" },
-    Mistral: { color: "text-orange-400", bgColor: "bg-orange-500/15" },
-    DeepSeek: { color: "text-cyan-400", bgColor: "bg-cyan-500/15" },
-    Gemma: { color: "text-pink-400", bgColor: "bg-pink-500/15" },
-    Phi: { color: "text-indigo-400", bgColor: "bg-indigo-500/15" },
-    Cohere: { color: "text-teal-400", bgColor: "bg-teal-500/15" },
-    Yi: { color: "text-amber-400", bgColor: "bg-amber-500/15" },
-    StarCoder: { color: "text-emerald-400", bgColor: "bg-emerald-500/15" },
-    MiniMax: { color: "text-rose-400", bgColor: "bg-rose-500/15" },
-    InternLM: { color: "text-sky-400", bgColor: "bg-sky-500/15" },
-    Nous: { color: "text-purple-400", bgColor: "bg-purple-500/15" },
-    OpenHermes: { color: "text-fuchsia-400", bgColor: "bg-fuchsia-500/15" },
-    Dolphin: { color: "text-blue-400", bgColor: "bg-blue-500/15" },
-    WizardLM: { color: "text-violet-400", bgColor: "bg-violet-500/15" },
-    Solar: { color: "text-yellow-400", bgColor: "bg-yellow-500/15" },
-    Orca: { color: "text-slate-400", bgColor: "bg-slate-500/15" },
-    Intel: { color: "text-blue-400", bgColor: "bg-blue-500/15" },
-    Vicuna: { color: "text-lime-400", bgColor: "bg-lime-500/15" },
-    OpenChat: { color: "text-green-400", bgColor: "bg-green-500/15" },
-    Zephyr: { color: "text-cyan-400", bgColor: "bg-cyan-500/15" },
-    StableLM: { color: "text-orange-400", bgColor: "bg-orange-500/15" },
-    GLM: { color: "text-red-400", bgColor: "bg-red-500/15" },
-    LLaVA: { color: "text-pink-400", bgColor: "bg-pink-500/15" },
-    Kimi: { color: "text-blue-400", bgColor: "bg-blue-500/15" },
-    Baichuan: { color: "text-red-400", bgColor: "bg-red-500/15" },
-    Marco: { color: "text-indigo-400", bgColor: "bg-indigo-500/15" },
-    Skywork: { color: "text-sky-400", bgColor: "bg-sky-500/15" },
-    EXAONE: { color: "text-violet-400", bgColor: "bg-violet-500/15" },
-    Sailor: { color: "text-cyan-400", bgColor: "bg-cyan-500/15" },
-    Falcon: { color: "text-amber-400", bgColor: "bg-amber-500/15" },
-    Granite: { color: "text-stone-400", bgColor: "bg-stone-500/15" },
-    OLMo: { color: "text-green-400", bgColor: "bg-green-500/15" },
-    SmolLM: { color: "text-lime-400", bgColor: "bg-lime-500/15" },
-    Athene: { color: "text-purple-400", bgColor: "bg-purple-500/15" },
-    Tulu: { color: "text-teal-400", bgColor: "bg-teal-500/15" },
-  };
-
-  return colors[family] || { color: "text-zinc-400", bgColor: "bg-zinc-500/15" };
+  return MUTED;
 }
 
-// Get capability badge color (dark theme optimized)
-export function getCapabilityColor(capability: string): {
+// Capability — all neutral.
+export function getCapabilityColor(_capability: string): {
   color: string;
   bgColor: string;
 } {
-  const colors: Record<string, { color: string; bgColor: string }> = {
-    coding: { color: "text-cyan-400", bgColor: "bg-cyan-500/10" },
-    reasoning: { color: "text-violet-400", bgColor: "bg-violet-500/10" },
-    general: { color: "text-zinc-400", bgColor: "bg-zinc-500/10" },
-    math: { color: "text-emerald-400", bgColor: "bg-emerald-500/10" },
-    creative: { color: "text-pink-400", bgColor: "bg-pink-500/10" },
-  };
-
-  return colors[capability] || { color: "text-zinc-400", bgColor: "bg-zinc-500/10" };
+  return MUTED;
 }
 
 // Capitalize first letter

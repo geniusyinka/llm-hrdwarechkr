@@ -21,12 +21,12 @@ export function CopyButton({ text }: CopyButtonProps) {
   return (
     <button
       onClick={handleCopy}
-      className="p-1.5 rounded-md hover:bg-white/5 transition-colors group"
+      className="p-1.5 rounded-md hover:bg-[var(--rule)] transition-colors group"
       title="Copy to clipboard"
     >
       {copied ? (
         <svg
-          className="w-4 h-4 text-emerald-400"
+          className="w-4 h-4 text-[var(--accent)]"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -40,7 +40,7 @@ export function CopyButton({ text }: CopyButtonProps) {
         </svg>
       ) : (
         <svg
-          className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors"
+          className="w-4 h-4 text-[var(--muted-2)] group-hover:text-[var(--foreground)] transition-colors"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

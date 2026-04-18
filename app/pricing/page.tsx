@@ -84,18 +84,18 @@ const faqs = [
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-zinc-100">
-      <header className="border-b border-zinc-800 bg-[#0a0a0a]/90 backdrop-blur-xl sticky top-0 z-50">
+    <div className="min-h-screen bg-[var(--background)] text-[var(--foreground)]">
+      <header className="border-b border-[var(--rule)] bg-[var(--background)]/90 backdrop-blur sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between">
           <div>
             <h1 className="text-xl font-semibold tracking-tight">Pricing</h1>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-[var(--muted)]">
               Plans for local AI model and infrastructure decisions
             </p>
           </div>
           <Link
             href="/"
-            className="px-3 py-2 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors text-sm"
+            className="px-3 py-2 rounded-lg border border-[var(--rule)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] transition-colors text-sm"
           >
             Back to Checker
           </Link>
@@ -104,23 +104,23 @@ export default function PricingPage() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <section className="mb-12">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white max-w-3xl">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--foreground)] max-w-3xl">
             Choose the plan for local AI decisions.
           </h2>
-          <p className="text-zinc-400 mt-4 max-w-2xl">
+          <p className="text-[var(--muted)] mt-4 max-w-2xl">
             Find the best model and hardware setup in minutes, forecast
             real-world costs, and standardize decisions across your team.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#plans"
-              className="px-4 py-2 rounded-lg bg-cyan-500 text-black font-medium hover:bg-cyan-400 transition-colors"
+              className="px-4 py-2 rounded-lg bg-[var(--accent)] text-[var(--background)] font-medium hover:opacity-90 transition-opacity"
             >
               Start Free
             </a>
             <a
               href="#enterprise"
-              className="px-4 py-2 rounded-lg border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500 transition-colors"
+              className="px-4 py-2 rounded-lg border border-[var(--rule)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--foreground)] transition-colors"
             >
               Book Team Demo
             </a>
@@ -133,28 +133,28 @@ export default function PricingPage() {
               key={plan.name}
               className={`rounded-2xl p-5 border ${
                 plan.highlighted
-                  ? "border-cyan-400/40 bg-cyan-500/5"
-                  : "border-zinc-800 bg-[#111117]"
+                  ? "border-[var(--accent)] bg-[var(--accent-soft)]"
+                  : "border-[var(--rule)] bg-[var(--surface)]"
               }`}
             >
-              <h3 className="text-lg font-semibold text-white">{plan.name}</h3>
+              <h3 className="text-lg font-semibold text-[var(--foreground)]">{plan.name}</h3>
               <p className="mt-2">
-                <span className="text-3xl font-bold text-white">{plan.price}</span>
-                <span className="text-zinc-500 text-sm ml-2">{plan.cadence}</span>
+                <span className="text-3xl font-bold text-[var(--foreground)]">{plan.price}</span>
+                <span className="text-[var(--muted)] text-sm ml-2">{plan.cadence}</span>
               </p>
               <button
                 className={`mt-4 w-full rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   plan.highlighted
-                    ? "bg-cyan-500 text-black hover:bg-cyan-400"
-                    : "border border-zinc-700 text-zinc-300 hover:text-white hover:border-zinc-500"
+                    ? "bg-[var(--accent)] text-[var(--background)] hover:opacity-90"
+                    : "border border-[var(--rule)] text-[var(--muted)] hover:text-[var(--foreground)] hover:border-[var(--foreground)]"
                 }`}
               >
                 {plan.cta}
               </button>
-              <ul className="mt-4 space-y-2 text-sm text-zinc-300">
+              <ul className="mt-4 space-y-2 text-sm text-[var(--foreground)]">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex gap-2">
-                    <span className="text-cyan-400">•</span>
+                    <span className="text-[var(--accent)]">•</span>
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -163,41 +163,41 @@ export default function PricingPage() {
           ))}
         </section>
 
-        <section className="rounded-2xl border border-zinc-800 bg-[#111117] p-6 mb-14">
-          <h3 className="text-lg font-semibold text-white mb-4">Add-ons</h3>
+        <section className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6 mb-14">
+          <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Add-ons</h3>
           <div className="grid gap-3 sm:grid-cols-3 text-sm">
-            <div className="rounded-xl border border-zinc-800 p-4">
-              <p className="text-zinc-300">Benchmark Ingestion Pack</p>
-              <p className="text-white font-semibold mt-1">$199/month</p>
+            <div className="rounded-xl border border-[var(--rule)] p-4">
+              <p className="text-[var(--muted)]">Benchmark Ingestion Pack</p>
+              <p className="text-[var(--foreground)] font-semibold mt-1">$199/month</p>
             </div>
-            <div className="rounded-xl border border-zinc-800 p-4">
-              <p className="text-zinc-300">Extra Audit Retention (12 to 36 months)</p>
-              <p className="text-white font-semibold mt-1">$99/month</p>
+            <div className="rounded-xl border border-[var(--rule)] p-4">
+              <p className="text-[var(--muted)]">Extra Audit Retention (12 to 36 months)</p>
+              <p className="text-[var(--foreground)] font-semibold mt-1">$99/month</p>
             </div>
-            <div className="rounded-xl border border-zinc-800 p-4">
-              <p className="text-zinc-300">White-label Reports</p>
-              <p className="text-white font-semibold mt-1">$149/month</p>
+            <div className="rounded-xl border border-[var(--rule)] p-4">
+              <p className="text-[var(--muted)]">White-label Reports</p>
+              <p className="text-[var(--foreground)] font-semibold mt-1">$149/month</p>
             </div>
           </div>
         </section>
 
         <section id="enterprise" className="mb-14">
-          <h3 className="text-lg font-semibold text-white mb-4">FAQ</h3>
+          <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">FAQ</h3>
           <div className="space-y-3">
             {faqs.map((faq) => (
-              <article key={faq.question} className="rounded-xl border border-zinc-800 bg-[#111117] p-4">
-                <h4 className="font-medium text-white">{faq.question}</h4>
-                <p className="text-sm text-zinc-400 mt-1">{faq.answer}</p>
+              <article key={faq.question} className="rounded-xl border border-[var(--rule)] bg-[var(--surface)] p-4">
+                <h4 className="font-medium text-[var(--foreground)]">{faq.question}</h4>
+                <p className="text-sm text-[var(--muted)] mt-1">{faq.answer}</p>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="rounded-2xl border border-zinc-800 bg-[#111117] p-6">
-          <h3 className="text-lg font-semibold text-white">API Contract</h3>
-          <p className="text-zinc-400 text-sm mt-2">
+        <section className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6">
+          <h3 className="text-lg font-semibold text-[var(--foreground)]">API Contract</h3>
+          <p className="text-[var(--muted)] text-sm mt-2">
             Full schema and endpoint contract is available in{" "}
-            <code className="text-zinc-200">docs/api-contract.md</code>.
+            <code className="text-[var(--foreground)]">docs/api-contract.md</code>.
           </p>
         </section>
       </main>

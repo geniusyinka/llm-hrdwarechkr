@@ -12,9 +12,9 @@ export function ModelGrid({ models, hardware, showCloudComparison = false, curre
   if (models.length === 0) {
     return (
       <div className="text-center py-20 px-4">
-        <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-zinc-800/50 flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto mb-6 rounded-2xl bg-[var(--surface)] border border-[var(--rule)] flex items-center justify-center">
           <svg
-            className="w-8 h-8 text-zinc-600"
+            className="w-8 h-8 text-[var(--muted-2)]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -27,10 +27,10 @@ export function ModelGrid({ models, hardware, showCloudComparison = false, curre
             />
           </svg>
         </div>
-        <h3 className="text-xl font-semibold text-white mb-2">
+        <h3 className="text-xl font-semibold text-[var(--foreground)] mb-2">
           No compatible models found
         </h3>
-        <p className="text-zinc-500 max-w-md mx-auto">
+        <p className="text-[var(--muted)] max-w-md mx-auto">
           Try selecting hardware with more memory, or adjust your filters to see
           available models.
         </p>
@@ -49,12 +49,12 @@ export function ModelGrid({ models, hardware, showCloudComparison = false, curre
       {showRecommended && recommended.length > 0 && (
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-violet-500 flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-8 h-8 rounded-lg bg-[var(--accent)] flex items-center justify-center">
+              <svg className="w-4 h-4 text-[var(--background)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
               </svg>
             </div>
-            <h2 className="section-header text-xl text-white">
+            <h2 className="section-header text-xl text-[var(--foreground)]">
               Top Picks for Your Hardware
             </h2>
           </div>
@@ -76,12 +76,12 @@ export function ModelGrid({ models, hardware, showCloudComparison = false, curre
       {rest.length > 0 && (
         <section>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-8 rounded-lg bg-zinc-800 flex items-center justify-center">
-              <svg className="w-4 h-4 text-zinc-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="w-8 h-8 rounded-lg bg-[var(--foreground)] flex items-center justify-center">
+              <svg className="w-4 h-4 text-[var(--background)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
               </svg>
             </div>
-            <h2 className="section-header text-xl text-white">
+            <h2 className="section-header text-xl text-[var(--foreground)]">
               {showRecommended ? "All Compatible Models" : "Compatible Models"}
             </h2>
           </div>

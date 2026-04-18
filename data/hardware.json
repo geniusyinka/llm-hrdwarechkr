@@ -1,0 +1,140 @@
+{
+  "hardware": [
+    {
+      "id": "mac-mini-m4-16",
+      "name": "Mac Mini M4 (16GB)",
+      "brand": "Apple",
+      "memoryGB": 16,
+      "memoryBandwidthGBs": 120,
+      "type": "unified"
+    },
+    {
+      "id": "mac-mini-m4-24",
+      "name": "Mac Mini M4 (24GB)",
+      "brand": "Apple",
+      "memoryGB": 24,
+      "memoryBandwidthGBs": 120,
+      "type": "unified"
+    },
+    {
+      "id": "mac-mini-m4-pro-24",
+      "name": "Mac Mini M4 Pro (24GB)",
+      "brand": "Apple",
+      "memoryGB": 24,
+      "memoryBandwidthGBs": 273,
+      "type": "unified"
+    },
+    {
+      "id": "mac-mini-m4-pro-48",
+      "name": "Mac Mini M4 Pro (48GB)",
+      "brand": "Apple",
+      "memoryGB": 48,
+      "memoryBandwidthGBs": 273,
+      "type": "unified"
+    },
+    {
+      "id": "mac-mini-m4-pro-64",
+      "name": "Mac Mini M4 Pro (64GB)",
+      "brand": "Apple",
+      "memoryGB": 64,
+      "memoryBandwidthGBs": 273,
+      "type": "unified"
+    },
+    {
+      "id": "macbook-pro-m4-max-36",
+      "name": "MacBook Pro M4 Max (36GB)",
+      "brand": "Apple",
+      "memoryGB": 36,
+      "memoryBandwidthGBs": 546,
+      "type": "unified"
+    },
+    {
+      "id": "macbook-pro-m4-max-64",
+      "name": "MacBook Pro M4 Max (64GB)",
+      "brand": "Apple",
+      "memoryGB": 64,
+      "memoryBandwidthGBs": 546,
+      "type": "unified"
+    },
+    {
+      "id": "macbook-pro-m4-max-128",
+      "name": "MacBook Pro M4 Max (128GB)",
+      "brand": "Apple",
+      "memoryGB": 128,
+      "memoryBandwidthGBs": 546,
+      "type": "unified"
+    },
+    {
+      "id": "mac-studio-m2-ultra-64",
+      "name": "Mac Studio M2 Ultra (64GB)",
+      "brand": "Apple",
+      "memoryGB": 64,
+      "memoryBandwidthGBs": 800,
+      "type": "unified"
+    },
+    {
+      "id": "mac-studio-m2-ultra-192",
+      "name": "Mac Studio M2 Ultra (192GB)",
+      "brand": "Apple",
+      "memoryGB": 192,
+      "memoryBandwidthGBs": 800,
+      "type": "unified"
+    },
+    {
+      "id": "rtx-3060-12",
+      "name": "RTX 3060 (12GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 12,
+      "memoryBandwidthGBs": 360,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-3080-10",
+      "name": "RTX 3080 (10GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 10,
+      "memoryBandwidthGBs": 760,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-3090-24",
+      "name": "RTX 3090 (24GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 24,
+      "memoryBandwidthGBs": 936,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-4060-ti-16",
+      "name": "RTX 4060 Ti (16GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 16,
+      "memoryBandwidthGBs": 288,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-4070-ti-super-16",
+      "name": "RTX 4070 Ti Super (16GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 16,
+      "memoryBandwidthGBs": 672,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-4080-16",
+      "name": "RTX 4080 (16GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 16,
+      "memoryBandwidthGBs": 717,
+      "type": "dedicated"
+    },
+    {
+      "id": "rtx-4090-24",
+      "name": "RTX 4090 (24GB)",
+      "brand": "NVIDIA",
+      "memoryGB": 24,
+      "memoryBandwidthGBs": 1008,
+      "type": "dedicated"
+    }
+  ]
+}

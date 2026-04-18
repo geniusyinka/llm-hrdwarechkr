@@ -5,8 +5,9 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { href: "/evals", label: "Evals" },
-  { href: "/about", label: "About" },
+  { href: "/blog", label: "Blog" },
   { href: "/videos", label: "Videos" },
+  { href: "/about", label: "About" },
 ];
 
 export function SiteHeader() {

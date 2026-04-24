@@ -482,3 +482,145 @@ select.input-dark {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
+
+.prose .prompts-section {
+  margin-top: 4em;
+  padding-top: 2em;
+  border-top: 1px solid var(--rule);
+}
+
+.prose .prompts-intro {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose .prompt {
+  margin: 1.25em 0;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.prose .prompt-head,
+.prose details.prompt > summary {
+  padding: 0.85em 1em;
+  background: var(--surface-sunken);
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prose details.prompt > summary {
+  list-style: none;
+  cursor: pointer;
+  border-bottom-color: transparent;
+  transition: background 0.15s ease;
+}
+
+.prose details.prompt > summary::-webkit-details-marker {
+  display: none;
+}
+
+.prose details.prompt[open] > summary {
+  border-bottom-color: var(--rule);
+}
+
+.prose details.prompt > summary:hover {
+  background: var(--rule);
+}
+
+.prose .summary-left,
+.prose .summary-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prose .prompt-num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted-2);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.prose .prompt-title {
+  font-weight: 600;
+  font-size: 0.98rem;
+  color: var(--foreground);
+}
+
+.prose .prompt-tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+}
+
+.prose .expand-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--muted-2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.prose details.prompt:not([open]) .expand-label::before {
+  content: "Expand";
+}
+
+.prose details.prompt[open] .expand-label::before {
+  content: "Collapse";
+}
+
+.prose .expand-icon {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--muted-2);
+  transition: transform 0.15s ease;
+}
+
+.prose details.prompt[open] .expand-icon {
+  transform: rotate(45deg);
+}
+
+.prose .prompt-body {
+  padding: 1.1em 1.25em;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--foreground);
+}
+
+.prose .prompt-body p {
+  margin: 0 0 0.85em;
+}
+
+.prose .prompt-body p:last-child {
+  margin-bottom: 0;
+}
+
+.prose .prompt-body strong {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.prose .prompt-body em {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.prose .prompt-body code {
+  background: var(--surface-sunken);
+  border: 1px solid var(--rule);
+  font-size: 0.95em;
+}

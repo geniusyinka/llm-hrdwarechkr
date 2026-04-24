@@ -55,7 +55,10 @@ export async function getAllPosts(): Promise<PostMeta[]> {
 export async function getPostBySlug(slug: string): Promise<Post | null> {
   try {
     const { data } = await readPostFile(`${slug}.md`);
-    const processed = await remark().use(remarkGfm).use(html).process(data.content);
+    const processed = await remark()
+      .use(remarkGfm)
+      .use(html, { sanitize: false })
+      .process(data.content);
     return {
       ...toMeta(slug, data.data),
       contentHtml: processed.toString(),

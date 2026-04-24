@@ -1,4 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "Plans for local AI model and infrastructure decisions — Free, Pro, Team, and Enterprise.",
+  alternates: { canonical: "/pricing" },
+};
 
 const plans = [
   {

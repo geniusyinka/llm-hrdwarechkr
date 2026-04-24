@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Evals",
+  description:
+    "Model evaluations and benchmark results across hardware tiers.",
+  alternates: { canonical: "/evals" },
+  robots: { index: false, follow: true },
+};
 
 export default function EvalsPage() {
   return (

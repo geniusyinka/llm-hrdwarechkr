@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { JetBrains_Mono, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ToastProvider";
+import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -16,8 +17,55 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "LLM Hardware Checker - Find Compatible AI Models",
-  description: "Discover which LLM models you can run on your hardware. Select your device and see all compatible models with memory requirements and performance estimates.",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: `${siteName} — ${siteTagline}`,
+    template: `%s — ${siteName}`,
+  },
+  description: siteDescription,
+  applicationName: siteName,
+  keywords: [
+    "LLM",
+    "local AI",
+    "large language models",
+    "GPU",
+    "VRAM",
+    "Apple silicon",
+    "Ollama",
+    "model compatibility",
+    "hardware checker",
+    "inference",
+    "quantization",
+    "tokens per second",
+  ],
+  authors: [{ name: "Pithos Labs" }],
+  creator: "Pithos Labs",
+  openGraph: {
+    type: "website",
+    siteName,
+    title: `${siteName} — ${siteTagline}`,
+    description: siteDescription,
+    url: siteUrl,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteName,
+    description: siteDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  alternates: {
+    canonical: "/",
+  },
 };
 
 export default function RootLayout({

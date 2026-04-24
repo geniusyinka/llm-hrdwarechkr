@@ -18,13 +18,16 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
   const { slug } = await params;
   const post = await getPostBySlug(slug);
   if (!post) return { title: "Post not found" };
+  const url = `/blog/${post.slug}`;
   return {
     title: post.title,
     description: post.description,
+    alternates: { canonical: url },
     openGraph: {
+      type: "article",
       title: post.title,
       description: post.description,
-      type: "article",
+      url,
       publishedTime: post.date || undefined,
     },
     twitter: {

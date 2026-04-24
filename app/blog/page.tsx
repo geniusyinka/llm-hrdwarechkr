@@ -6,7 +6,16 @@ import { formatDate, getAllPosts } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Notes on local LLMs, hardware tradeoffs, and practical inference benchmarks.",
+  description:
+    "Notes on local LLMs, hardware tradeoffs, and practical inference benchmarks.",
+  alternates: { canonical: "/blog" },
+  openGraph: {
+    type: "website",
+    title: "Blog",
+    description:
+      "Notes on local LLMs, hardware tradeoffs, and practical inference benchmarks.",
+    url: "/blog",
+  },
 };
 
 export default async function BlogPage() {

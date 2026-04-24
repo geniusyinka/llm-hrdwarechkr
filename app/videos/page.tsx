@@ -1,5 +1,14 @@
+import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+
+export const metadata: Metadata = {
+  title: "Videos",
+  description:
+    "Walkthroughs and demos for running large language models locally.",
+  alternates: { canonical: "/videos" },
+  robots: { index: false, follow: true },
+};
 
 export default function VideosPage() {
   return (

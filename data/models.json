@@ -1282,6 +1282,358 @@
       ],
       "capabilities": ["general", "coding", "reasoning", "math"],
       "ollamaName": "tulu3:70b"
+    },
+    {
+      "id": "qwen3-0.6b",
+      "name": "Qwen 3 0.6B",
+      "family": "Qwen",
+      "parametersBillions": 0.6,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 0.5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 0.8, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 1.4, "quality": "very-high" }
+      ],
+      "capabilities": ["general"],
+      "ollamaName": "qwen3:0.6b"
+    },
+    {
+      "id": "qwen3-1.7b",
+      "name": "Qwen 3 1.7B",
+      "family": "Qwen",
+      "parametersBillions": 1.7,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 1.3, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 2.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 3.6, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding"],
+      "ollamaName": "qwen3:1.7b"
+    },
+    {
+      "id": "qwen3-4b",
+      "name": "Qwen 3 4B",
+      "family": "Qwen",
+      "parametersBillions": 4,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 2.7, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 4.5, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 8.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "qwen3:4b"
+    },
+    {
+      "id": "qwen3-8b",
+      "name": "Qwen 3 8B",
+      "family": "Qwen",
+      "parametersBillions": 8,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 5.2, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 8.7, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 16.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "qwen3:8b"
+    },
+    {
+      "id": "qwen3-14b",
+      "name": "Qwen 3 14B",
+      "family": "Qwen",
+      "parametersBillions": 14,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 9.2, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 16.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 29.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "qwen3:14b"
+    },
+    {
+      "id": "qwen3-32b",
+      "name": "Qwen 3 32B",
+      "family": "Qwen",
+      "parametersBillions": 32,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 20.5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 35.5, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 67.0, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "qwen3:32b"
+    },
+    {
+      "id": "qwen3-30b-a3b",
+      "name": "Qwen 3 30B-A3B (MoE)",
+      "family": "Qwen",
+      "parametersBillions": 30,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 19.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 33.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 62.0, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "qwen3:30b-a3b"
+    },
+    {
+      "id": "qwen3-235b-a22b",
+      "name": "Qwen 3 235B-A22B (MoE)",
+      "family": "Qwen",
+      "parametersBillions": 235,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 88.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 142.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 245.0, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "qwen3:235b-a22b"
+    },
+    {
+      "id": "qwen3-coder-30b-a3b",
+      "name": "Qwen 3 Coder 30B-A3B (MoE)",
+      "family": "Qwen",
+      "parametersBillions": 30,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 19.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 33.0, "quality": "high" }
+      ],
+      "capabilities": ["coding", "reasoning"],
+      "ollamaName": "qwen3-coder:30b-a3b"
+    },
+    {
+      "id": "qwen3-coder-480b-a35b",
+      "name": "Qwen 3 Coder 480B-A35B (MoE)",
+      "family": "Qwen",
+      "parametersBillions": 480,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 180.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 285.0, "quality": "medium" }
+      ],
+      "capabilities": ["coding", "reasoning", "math"],
+      "ollamaName": "qwen3-coder:480b"
+    },
+    {
+      "id": "qwen3-next-80b-a3b",
+      "name": "Qwen 3 Next 80B-A3B (MoE)",
+      "family": "Qwen",
+      "parametersBillions": 80,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 48.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 85.0, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "qwen3-next:80b"
+    },
+    {
+      "id": "llama4-scout-109b",
+      "name": "Llama 4 Scout 109B-A17B (MoE)",
+      "family": "Llama",
+      "parametersBillions": 109,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 41.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 65.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 115.0, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "llama4:scout"
+    },
+    {
+      "id": "llama4-maverick-400b",
+      "name": "Llama 4 Maverick 400B-A17B (MoE)",
+      "family": "Llama",
+      "parametersBillions": 400,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 150.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 240.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "llama4:maverick"
+    },
+    {
+      "id": "glm-4.5-air-106b",
+      "name": "GLM 4.5 Air 106B-A12B (MoE)",
+      "family": "GLM",
+      "parametersBillions": 106,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 40.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 63.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 112.0, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "glm-4.5-air"
+    },
+    {
+      "id": "glm-4.5-355b",
+      "name": "GLM 4.5 355B-A32B (MoE)",
+      "family": "GLM",
+      "parametersBillions": 355,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 130.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 210.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "glm-4.5"
+    },
+    {
+      "id": "glm-4.6",
+      "name": "GLM 4.6 355B-A32B (MoE)",
+      "family": "GLM",
+      "parametersBillions": 355,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 130.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 210.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "glm-4.6"
+    },
+    {
+      "id": "kimi-k2",
+      "name": "Kimi K2 1T-A32B (MoE)",
+      "family": "Kimi",
+      "parametersBillions": 1000,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 380.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 600.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "kimi-k2"
+    },
+    {
+      "id": "kimi-k2-thinking",
+      "name": "Kimi K2 Thinking (MoE)",
+      "family": "Kimi",
+      "parametersBillions": 1000,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 380.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 600.0, "quality": "medium" }
+      ],
+      "capabilities": ["reasoning", "math", "coding", "general"],
+      "ollamaName": "kimi-k2-thinking"
+    },
+    {
+      "id": "kimi-k2.5",
+      "name": "Kimi K2.5 (MoE)",
+      "family": "Kimi",
+      "parametersBillions": 1000,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 380.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 600.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "kimi-k2.5"
+    },
+    {
+      "id": "kimi-k2.6",
+      "name": "Kimi K2.6 (MoE)",
+      "family": "Kimi",
+      "parametersBillions": 1000,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 380.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 600.0, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "kimi-k2.6"
+    },
+    {
+      "id": "deepseek-v3.1",
+      "name": "DeepSeek V3.1 (MoE)",
+      "family": "DeepSeek",
+      "parametersBillions": 671,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 200.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 380.0, "quality": "medium" }
+      ],
+      "capabilities": ["reasoning", "math", "coding", "general", "creative"],
+      "ollamaName": "deepseek-v3.1"
+    },
+    {
+      "id": "deepseek-v3.2-exp",
+      "name": "DeepSeek V3.2-Exp (MoE)",
+      "family": "DeepSeek",
+      "parametersBillions": 671,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 200.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 380.0, "quality": "medium" }
+      ],
+      "capabilities": ["reasoning", "math", "coding", "general"],
+      "ollamaName": "deepseek-v3.2-exp"
+    },
+    {
+      "id": "gemma3-1b",
+      "name": "Gemma 3 1B",
+      "family": "Gemma",
+      "parametersBillions": 1,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 0.8, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 1.4, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 2.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general"],
+      "ollamaName": "gemma3:1b"
+    },
+    {
+      "id": "gemma3-4b",
+      "name": "Gemma 3 4B",
+      "family": "Gemma",
+      "parametersBillions": 4,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 2.6, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 4.4, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 8.2, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding"],
+      "ollamaName": "gemma3:4b"
+    },
+    {
+      "id": "gemma3-12b",
+      "name": "Gemma 3 12B",
+      "family": "Gemma",
+      "parametersBillions": 12,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 7.5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 13.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 24.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "gemma3:12b"
+    },
+    {
+      "id": "gemma3-27b",
+      "name": "Gemma 3 27B",
+      "family": "Gemma",
+      "parametersBillions": 27,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 16.5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 29.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 55.0, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "gemma3:27b"
+    },
+    {
+      "id": "mistral-small-3-24b",
+      "name": "Mistral Small 3 24B",
+      "family": "Mistral",
+      "parametersBillions": 24,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 14.5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 25.0, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 47.0, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "mistral-small:24b"
+    },
+    {
+      "id": "mistral-large-2-123b",
+      "name": "Mistral Large 2 123B",
+      "family": "Mistral",
+      "parametersBillions": 123,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 46.0, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 73.0, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 130.0, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "mistral-large:123b"
     }
   ]
 }

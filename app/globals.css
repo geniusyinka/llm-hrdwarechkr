@@ -374,8 +374,6 @@ select.input-dark {
   width: 100%;
   height: auto;
   display: block;
-  border: 1px solid var(--rule);
-  background: #0c0c0d;
 }
 
 .prose figure figcaption {

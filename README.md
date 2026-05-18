@@ -9,6 +9,7 @@ It now includes an MVP backend for:
 Key docs:
 - `docs/backend-quickstart.md`
 - `docs/api-contract.md`
+- `docs/gtm-and-viability.md`
 - `db/migrations/001_init.sql`
 
 ---

@@ -8,6 +8,20 @@ export function SiteFooter() {
           </p>
           <div className="flex items-center gap-4 text-xs text-[var(--muted-2)]">
             <span>Built for the local AI community</span>
+            <a
+              href="https://twitter.com/geniusyinka"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[var(--foreground)] transition-colors"
+            >
+              @geniusyinka
+            </a>
+            <a
+              href="mailto:info@pithoslabs.org"
+              className="hover:text-[var(--foreground)] transition-colors"
+            >
+              info@pithoslabs.org
+            </a>
           </div>
         </div>
       </div>

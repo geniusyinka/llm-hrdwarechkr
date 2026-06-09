@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { JetBrains_Mono, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ToastProvider";
 import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
@@ -79,6 +80,7 @@ export default function RootLayout({
         className={`${outfit.variable} ${jetbrainsMono.variable} antialiased`}
       >
         <ToastProvider>{children}</ToastProvider>
+        <Analytics />
       </body>
     </html>
   );

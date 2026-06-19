@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ModelPicker } from "@/components/ModelPicker";
 import { ModelHardwareCard } from "@/components/ModelHardwareCard";
 import { getHardwareForModel } from "@/lib/builds";
-import { formatSpeed, capitalize } from "@/lib/utils";
+import { formatSpeed, formatParams, capitalize } from "@/lib/utils";
 import { Build, ModelEntry, ModelOnBuild } from "@/lib/types";
 import buildsData from "@/data/builds.json";
 import modelsData from "@/data/models.json";
@@ -74,7 +74,7 @@ export default function RunPage() {
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <span className="text-[var(--foreground)] font-semibold">{model.name}</span>
             <span className="text-[var(--muted-2)]">•</span>
-            <span className="font-mono text-[var(--muted)]">{model.parametersBillions}B</span>
+            <span className="font-mono text-[var(--muted)]">{formatParams(model.parametersBillions)}</span>
             <span className="text-[var(--muted-2)]">•</span>
             <span className="text-[var(--muted)]">{model.family}</span>
             <div className="flex flex-wrap gap-1.5 ml-1">
@@ -93,9 +93,9 @@ export default function RunPage() {
               Nothing in our catalog can run {model.name}.
             </p>
             <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
-              At {model.parametersBillions}B parameters it needs more memory than
-              our largest build (512GB). This is a rent-in-the-cloud model, not a
-              local one.
+              At {formatParams(model.parametersBillions)} parameters it needs more
+              memory than any build we list. This is a rent-in-the-cloud model, not
+              a local one.
             </p>
           </div>
         ) : (

@@ -1,5 +1,5 @@
 import { CompatibleModel, HardwarePreset } from "@/lib/types";
-import { getFamilyColor, getCapabilityColor, capitalize } from "@/lib/utils";
+import { getFamilyColor, getCapabilityColor, capitalize, formatParams } from "@/lib/utils";
 import { MemoryBar } from "./MemoryBar";
 import { SpeedBadge } from "./SpeedBadge";
 import { CopyButton } from "./CopyButton";
@@ -39,7 +39,7 @@ export function ModelCard({
               {model.family}
             </span>
             <span className="text-xs text-[var(--muted)] font-mono">
-              {model.parametersBillions}B
+              {formatParams(model.parametersBillions)}
             </span>
           </div>
         </div>

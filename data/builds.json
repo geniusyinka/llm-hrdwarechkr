@@ -182,6 +182,58 @@
       "powerWatts": 180,
       "blurb": "The most local-LLM memory per dollar at the top end. 512GB at 819 GB/s, one box.",
       "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-studio" }
+    },
+    {
+      "id": "dual-mac-studio-m3-ultra-512",
+      "name": "2x Mac Studio M3 Ultra (1TB cluster)",
+      "brand": "Apple",
+      "category": "apple",
+      "priceUSD": 19000,
+      "memoryGB": 1024,
+      "memoryBandwidthGBs": 819,
+      "type": "unified",
+      "powerWatts": 360,
+      "blurb": "Two 512GB Studios clustered over MLX for 1TB. The cheapest way to load a 1T-parameter model locally — still slow.",
+      "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-studio" }
+    },
+    {
+      "id": "8x-rtx-6000-blackwell",
+      "name": "8x RTX PRO 6000 Blackwell (768GB)",
+      "brand": "NVIDIA",
+      "category": "nvidia-multi",
+      "priceUSD": 78000,
+      "memoryGB": 768,
+      "memoryBandwidthGBs": 1792,
+      "type": "dedicated",
+      "powerWatts": 5000,
+      "blurb": "768GB of fast Blackwell VRAM across eight cards. Server-grade, loud, and a serious power draw — but genuinely quick on 700B models.",
+      "affiliate": { "vendor": "Amazon", "url": "https://www.amazon.com/s?k=rtx+pro+6000+blackwell" }
+    },
+    {
+      "id": "dgx-station-gb300",
+      "name": "NVIDIA DGX Station (GB300, 784GB)",
+      "brand": "NVIDIA",
+      "category": "dgx",
+      "priceUSD": 80000,
+      "memoryGB": 784,
+      "memoryBandwidthGBs": 7200,
+      "type": "unified",
+      "powerWatts": 1800,
+      "blurb": "NVIDIA's desktop supercomputer. 784GB of coherent Grace-Blackwell memory runs frontier models without a datacenter rack.",
+      "affiliate": { "vendor": "NVIDIA", "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/" }
+    },
+    {
+      "id": "8x-h200",
+      "name": "8x NVIDIA H200 SXM (1.1TB)",
+      "brand": "NVIDIA",
+      "category": "nvidia-multi",
+      "priceUSD": 300000,
+      "memoryGB": 1128,
+      "memoryBandwidthGBs": 4800,
+      "type": "dedicated",
+      "powerWatts": 7000,
+      "blurb": "A datacenter node. 1.1TB of HBM3e fits even a 1.6T model at Q4 — this is what frontier local actually costs.",
+      "affiliate": { "vendor": "NVIDIA", "url": "https://www.nvidia.com/en-us/data-center/h200/" }
     }
   ]
 }

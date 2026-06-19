@@ -15,6 +15,16 @@ export function formatMemory(gb: number): string {
   return `${Math.round(gb)}GB`;
 }
 
+// Format a parameter count (stored in billions). Trillion-scale models read
+// as "1.6T" rather than "1600B".
+export function formatParams(billions: number): string {
+  if (billions >= 1000) {
+    const t = billions / 1000;
+    return `${Number.isInteger(t) ? t : t.toFixed(1)}T`;
+  }
+  return `${billions}B`;
+}
+
 // Format tokens per second
 export function formatSpeed(tps: number): string {
   if (tps >= 100) {

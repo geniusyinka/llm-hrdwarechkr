@@ -1736,7 +1736,7 @@
     },
     {
       "id": "kimi-k2.7-code",
-      "name": "Kimi K2.7-Code (MoE)",
+      "name": "Kimi K2.7 Code (MoE)",
       "family": "Kimi",
       "parametersBillions": 1000,
       "quantizations": [
@@ -1926,6 +1926,160 @@
       ],
       "capabilities": ["general", "coding", "reasoning", "math"],
       "ollamaName": "nemotron-nano:12b"
+    },
+    {
+      "id": "minimax-m2.5",
+      "name": "MiniMax M2.5 230B-A10B (MoE)",
+      "family": "MiniMax",
+      "parametersBillions": 230,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 86, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 138, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 248, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "minimax-m2.5"
+    },
+    {
+      "id": "minimax-m2.7",
+      "name": "MiniMax M2.7 230B-A10B (MoE)",
+      "family": "MiniMax",
+      "parametersBillions": 230,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 86, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 138, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 248, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "minimax-m2.7"
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax M3 428B-A23B (MoE)",
+      "family": "MiniMax",
+      "parametersBillions": 428,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 160, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 257, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "minimax-m3"
+    },
+    {
+      "id": "granite4.1-3b",
+      "name": "Granite 4.1 3B",
+      "family": "Granite",
+      "parametersBillions": 3,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 2, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 3.5, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 6.5, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding"],
+      "ollamaName": "granite4.1:3b"
+    },
+    {
+      "id": "granite4.1-8b",
+      "name": "Granite 4.1 8B",
+      "family": "Granite",
+      "parametersBillions": 8,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 5, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 8.5, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 16, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "granite4.1:8b"
+    },
+    {
+      "id": "granite4.1-30b",
+      "name": "Granite 4.1 30B",
+      "family": "Granite",
+      "parametersBillions": 30,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 18, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 32, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 60, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "granite4.1:30b"
+    },
+    {
+      "id": "hunyuan3-295b-a21b",
+      "name": "Hunyuan 3 295B-A21B (MoE)",
+      "family": "Hunyuan",
+      "parametersBillions": 295,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 111, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 177, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 319, "quality": "high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "hunyuan3:295b"
+    },
+    {
+      "id": "olmo3-7b",
+      "name": "OLMo 3 7B",
+      "family": "OLMo",
+      "parametersBillions": 7,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 4.7, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 8, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 14, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning"],
+      "ollamaName": "olmo3:7b"
+    },
+    {
+      "id": "olmo3-32b",
+      "name": "OLMo 3 32B",
+      "family": "OLMo",
+      "parametersBillions": 32,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 20, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 35, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 66, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "olmo3:32b"
+    },
+    {
+      "id": "olmo3-think-32b",
+      "name": "OLMo 3-Think 32B",
+      "family": "OLMo",
+      "parametersBillions": 32,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 20, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 35, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 66, "quality": "very-high" }
+      ],
+      "capabilities": ["reasoning", "math", "coding", "general"],
+      "ollamaName": "olmo3-think:32b"
+    },
+    {
+      "id": "nemotron-3-ultra-550b",
+      "name": "Nemotron 3 Ultra 550B-A55B (MoE)",
+      "family": "Nemotron",
+      "parametersBillions": 550,
+      "quantizations": [
+        { "name": "Q2_K", "bits": 2, "memoryGB": 206, "quality": "low" },
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 330, "quality": "medium" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math", "creative"],
+      "ollamaName": "nemotron3-ultra"
+    },
+    {
+      "id": "nemotron-3-nano-30b-a3b",
+      "name": "Nemotron 3 Nano 30B-A3B (MoE)",
+      "family": "Nemotron",
+      "parametersBillions": 30,
+      "quantizations": [
+        { "name": "Q4_K_M", "bits": 4, "memoryGB": 18, "quality": "medium" },
+        { "name": "Q8_0", "bits": 8, "memoryGB": 32, "quality": "high" },
+        { "name": "FP16", "bits": 16, "memoryGB": 60, "quality": "very-high" }
+      ],
+      "capabilities": ["general", "coding", "reasoning", "math"],
+      "ollamaName": "nemotron3-nano:30b"
     }
   ]
 }

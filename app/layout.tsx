@@ -2,8 +2,29 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { JetBrains_Mono, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ToastProvider";
+import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
 import "./globals.css";
+
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      name: siteName,
+      url: siteUrl,
+      description: siteDescription,
+      publisher: { "@id": `${siteUrl}/#organization` },
+    },
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      name: "Pithos Labs",
+      url: siteUrl,
+    },
+  ],
+};
 
 const outfit = Outfit({
   variable: "--font-outfit",
@@ -28,16 +49,28 @@ export const metadata: Metadata = {
   keywords: [
     "LLM",
     "local AI",
+    "local LLM",
     "large language models",
+    "run LLM locally",
+    "what hardware to run AI",
     "GPU",
     "VRAM",
+    "RTX 5090",
+    "RTX 4090",
+    "Mac Studio",
     "Apple silicon",
+    "DGX Spark",
     "Ollama",
+    "GLM",
+    "Llama",
+    "Qwen",
+    "DeepSeek",
     "model compatibility",
     "hardware checker",
     "inference",
     "quantization",
     "tokens per second",
+    "local AI vs cloud",
   ],
   authors: [{ name: "Pithos Labs" }],
   creator: "Pithos Labs",
@@ -67,6 +100,11 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  // Set NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION to the token from Search Console's
+  // "HTML tag" verification method. Omitted from output when unset.
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+    : undefined,
 };
 
 export default function RootLayout({
@@ -79,6 +117,7 @@ export default function RootLayout({
       <body
         className={`${outfit.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <JsonLd data={siteJsonLd} />
         <ToastProvider>{children}</ToastProvider>
         <Analytics />
       </body>

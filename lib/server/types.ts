@@ -84,6 +84,29 @@ export interface RecommendationRecord {
   createdAt: string;
 }
 
+export type WatchTier = "free" | "pro";
+export type WatchStatus = "active" | "unsubscribed";
+
+// A consumer "watch this build" signup. Intentionally decoupled from the
+// B2B users/orgs tables — these are email-only, no login.
+export interface WatchRecord {
+  id: string;
+  email: string;
+  buildId: string;
+  budgetUsd: number | null;
+  targetPriceUsd: number | null;
+  tier: WatchTier;
+  // Intent-to-pay signal captured before checkout exists.
+  wantsPro: boolean;
+  wouldPayUsd: number | null;
+  status: WatchStatus;
+  unsubToken: string;
+  // Last build we alerted them about, to avoid repeat sends.
+  lastNotifiedBuildId: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface DevDatabase {
   users: UserRecord[];
   organizations: OrganizationRecord[];
@@ -92,4 +115,5 @@ export interface DevDatabase {
   workspaces: WorkspaceRecord[];
   scenarios: ScenarioRecord[];
   recommendations: RecommendationRecord[];
+  watches: WatchRecord[];
 }

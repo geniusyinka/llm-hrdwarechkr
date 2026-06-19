@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import Link from "next/link";
 import { HardwareSelector } from "@/components/HardwareSelector";
 import { CustomHardwareForm, type CustomHardware } from "@/components/CustomHardwareForm";
 import { ModelGrid } from "@/components/ModelGrid";
@@ -137,6 +138,28 @@ export default function Home() {
 
       {/* Main content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Buyer CTA — for people who don't own the hardware yet */}
+        <Link
+          href="/build"
+          className="group flex items-center justify-between gap-4 rounded-2xl p-5 mb-8 border border-[var(--accent)]/30 bg-[var(--accent-soft)] transition-colors hover:border-[var(--accent)]"
+        >
+          <div>
+            <div className="font-semibold text-[var(--foreground)]">
+              Don&apos;t have the hardware yet? Start from your budget.
+            </div>
+            <div className="text-sm text-[var(--muted)] mt-0.5">
+              Tell us what you can spend — get the best build to run local AI,
+              with the honest cloud math.
+            </div>
+          </div>
+          <span className="shrink-0 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
+            What should I buy?
+            <svg className="w-4 h-4 transition-transform group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+            </svg>
+          </span>
+        </Link>
+
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-8 items-start">
           {/* Sidebar */}
           <aside className="lg:sticky lg:top-24 space-y-8">

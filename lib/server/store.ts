@@ -14,7 +14,13 @@ const EMPTY_DB: DevDatabase = {
   workspaces: [],
   scenarios: [],
   recommendations: [],
+  watches: [],
 };
+
+// Back-fill arrays added after a dev-db.json already existed on disk.
+function withDefaults(db: Partial<DevDatabase>): DevDatabase {
+  return { ...EMPTY_DB, ...db };
+}
 
 async function ensureDbFile(): Promise<void> {
   await mkdir(DB_DIR, { recursive: true });
@@ -28,7 +34,7 @@ async function ensureDbFile(): Promise<void> {
 export async function readDb(): Promise<DevDatabase> {
   await ensureDbFile();
   const raw = await readFile(DB_PATH, "utf8");
-  return JSON.parse(raw) as DevDatabase;
+  return withDefaults(JSON.parse(raw) as Partial<DevDatabase>);
 }
 
 export async function writeDb(db: DevDatabase): Promise<void> {

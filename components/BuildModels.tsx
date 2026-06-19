@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { Build, SortStrategy } from "@/lib/types";
 import { getModelsForBuild } from "@/lib/builds";
-import { formatSpeed, formatMemory, getSpeedTierInfo } from "@/lib/utils";
+import { formatSpeed, formatMemory, formatParams, getSpeedTierInfo } from "@/lib/utils";
 import modelsData from "@/data/models.json";
 import { ModelEntry } from "@/lib/types";
 
@@ -73,7 +73,7 @@ export function BuildModels({ build }: { build: Build }) {
                       {cm.model.name}
                     </div>
                     <div className="text-xs text-[var(--muted)] font-mono truncate">
-                      {cm.bestQuantization.name} · {cm.model.parametersBillions}B ·{" "}
+                      {cm.bestQuantization.name} · {formatParams(cm.model.parametersBillions)} ·{" "}
                       {formatMemory(cm.memoryUsageGB)}
                     </div>
                   </div>

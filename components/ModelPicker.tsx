@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { ModelEntry } from "@/lib/types";
+import { formatParams } from "@/lib/utils";
 
 interface ModelPickerProps {
   models: ModelEntry[];
@@ -85,7 +86,7 @@ export function ModelPicker({
               >
                 <span className="text-sm text-[var(--foreground)] truncate">{m.name}</span>
                 <span className="text-xs text-[var(--muted)] font-mono shrink-0">
-                  {m.parametersBillions}B
+                  {formatParams(m.parametersBillions)}
                 </span>
               </button>
             </li>

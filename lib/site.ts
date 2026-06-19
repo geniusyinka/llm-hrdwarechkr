@@ -1,5 +1,5 @@
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://canirunthis.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://canirunthis.ai";
 
 export const siteName = "LLM Hardware Checker";
 export const siteTagline = "What Local AI Models Can You Run?";

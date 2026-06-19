@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { JetBrains_Mono, Outfit } from "next/font/google";
 import { ToastProvider } from "@/components/ToastProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { siteUrl, siteName, siteTagline, siteDescription } from "@/lib/site";
 import "./globals.css";
+
+// GA4 measurement ID. Override per-env with NEXT_PUBLIC_GA_ID if needed.
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID ?? "G-KNFT2BHK44";
 
 const siteJsonLd = {
   "@context": "https://schema.org",
@@ -120,6 +124,7 @@ export default function RootLayout({
         <JsonLd data={siteJsonLd} />
         <ToastProvider>{children}</ToastProvider>
         <Analytics />
+        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>
   );

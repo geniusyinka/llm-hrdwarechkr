@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { copyToClipboard } from "@/lib/utils";
+import { useToast } from "./ToastProvider";
 
 interface CopyButtonProps {
   text: string;
@@ -9,24 +10,29 @@ interface CopyButtonProps {
 
 export function CopyButton({ text }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const toast = useToast();
 
   const handleCopy = async () => {
     const success = await copyToClipboard(text);
     if (success) {
       setCopied(true);
+      toast.show("Copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
+    } else {
+      toast.show("Copy failed. Select and copy manually");
     }
   };
 
   return (
     <button
       onClick={handleCopy}
-      className="p-1.5 rounded-md hover:bg-white/5 transition-colors group"
+      className="p-1.5 rounded-md hover:bg-[var(--rule)] transition-colors group"
       title="Copy to clipboard"
+      aria-label="Copy to clipboard"
     >
       {copied ? (
         <svg
-          className="w-4 h-4 text-emerald-400"
+          className="w-4 h-4 text-[var(--accent)]"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -40,7 +46,7 @@ export function CopyButton({ text }: CopyButtonProps) {
         </svg>
       ) : (
         <svg
-          className="w-4 h-4 text-zinc-500 group-hover:text-zinc-300 transition-colors"
+          className="w-4 h-4 text-[var(--muted-2)] group-hover:text-[var(--foreground)] transition-colors"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"

@@ -15,7 +15,7 @@ export function SearchInput({
     <div className="relative">
       <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
         <svg
-          className="h-4 w-4 text-zinc-500"
+          className="h-4 w-4 text-[var(--muted-2)]"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -38,7 +38,7 @@ export function SearchInput({
       {value && (
         <button
           onClick={() => onChange("")}
-          className="absolute inset-y-0 right-0 pr-4 flex items-center text-zinc-500 hover:text-zinc-300 transition-colors"
+          className="absolute inset-y-0 right-0 pr-4 flex items-center text-[var(--muted-2)] hover:text-[var(--foreground)] transition-colors"
         >
           <svg
             className="h-4 w-4"

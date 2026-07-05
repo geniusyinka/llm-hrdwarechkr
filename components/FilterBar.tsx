@@ -28,9 +28,7 @@ export function FilterBar({
             selectedCapabilities.forEach((cap) => onCapabilityToggle(cap));
           }}
           className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
-            selectedCapabilities.length === 0
-              ? "pill-active"
-              : "pill hover:border-zinc-600"
+            selectedCapabilities.length === 0 ? "pill-active" : "pill"
           }`}
         >
           All
@@ -40,9 +38,7 @@ export function FilterBar({
             key={cap}
             onClick={() => onCapabilityToggle(cap)}
             className={`px-4 py-2 text-sm font-medium rounded-lg transition-all ${
-              selectedCapabilities.includes(cap)
-                ? "pill-active"
-                : "pill hover:border-zinc-600"
+              selectedCapabilities.includes(cap) ? "pill-active" : "pill"
             }`}
           >
             {capitalize(cap)}
@@ -51,8 +47,8 @@ export function FilterBar({
       </div>
 
       <div className="flex items-center gap-4">
-        <span className="text-sm text-zinc-500 tabular-nums">
-          <span className="text-white font-semibold">{modelCount}</span> model{modelCount !== 1 ? "s" : ""}
+        <span className="text-sm text-[var(--muted)] tabular-nums">
+          <span className="text-[var(--foreground)] font-semibold">{modelCount}</span> model{modelCount !== 1 ? "s" : ""}
         </span>
         <select
           value={sortStrategy}

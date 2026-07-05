@@ -22,16 +22,16 @@ export function HardwareSelector({
       onChange={(e) => onSelect(e.target.value)}
       className="w-full px-4 py-3.5 text-base rounded-xl input-dark cursor-pointer font-medium"
     >
-      <optgroup label="🍎 Apple Silicon" className="text-zinc-400">
+      <optgroup label="Apple Silicon">
         {appleDevices.map((device) => (
-          <option key={device.id} value={device.id} className="bg-[#141419] text-white py-2">
+          <option key={device.id} value={device.id}>
             {device.name}
           </option>
         ))}
       </optgroup>
-      <optgroup label="🟢 NVIDIA GPUs" className="text-zinc-400">
+      <optgroup label="NVIDIA GPUs">
         {nvidiaDevices.map((device) => (
-          <option key={device.id} value={device.id} className="bg-[#141419] text-white py-2">
+          <option key={device.id} value={device.id}>
             {device.name}
           </option>
         ))}

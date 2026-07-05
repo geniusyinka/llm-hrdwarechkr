@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>canIrunthis.ai — Product Doc</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#030507;
+  --surface:#0a0f14;
+  --surface2:#101820;
+  --surface3:#18232e;
+  --border:#1e2d3d;
+  --border2:#263545;
+  --text:#c8d8e8;
+  --text-dim:#5a7a94;
+  --text-faint:#2a3d50;
+  --accent:#00e5ff;
+  --accent2:#00b4cc;
+  --green:#00ff9d;
+  --green-dim:#00c47a;
+  --amber:#ffb300;
+  --red:#ff4d6d;
+  --purple:#b388ff;
+  --font-mono:'Space Mono',monospace;
+  --font-display:'Syne',sans-serif;
+  --r:6px;
+  --r-lg:10px;
+}
+html{font-size:14px;scroll-behavior:smooth}
+body{font-family:var(--font-mono);background:var(--bg);color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* scanline texture */
+body::before{content:'';position:fixed;top:0;left:0;right:0;bottom:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,229,255,.012) 2px,rgba(0,229,255,.012) 4px);pointer-events:none;z-index:0}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(3,5,7,.96);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:0;height:52px;backdrop-filter:blur(20px)}
+.nav-brand{display:flex;align-items:center;gap:10px;padding:0 20px;border-right:1px solid var(--border);height:100%}
+.nav-brand-text{font-family:var(--font-display);font-size:1rem;font-weight:800;color:#fff;letter-spacing:-.5px}
+.nav-brand-text span{color:var(--accent)}
+.nav-badge{font-size:.6rem;padding:2px 6px;background:rgba(0,229,255,.1);color:var(--accent);border:1px solid rgba(0,229,255,.2);border-radius:3px;letter-spacing:.5px}
+.nav-tabs{display:flex;height:100%;flex:1;overflow-x:auto}
+.nav-tab{height:100%;padding:0 18px;font-family:var(--font-mono);font-size:.68rem;font-weight:700;color:var(--text-dim);background:none;border:none;border-right:1px solid var(--border);cursor:pointer;transition:all .15s;letter-spacing:.5px;white-space:nowrap;position:relative}
+.nav-tab:hover{color:var(--text);background:var(--surface)}
+.nav-tab.active{color:var(--accent);background:var(--surface)}
+.nav-tab.active::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent)}
+.nav-right{margin-left:auto;padding:0 20px;font-size:.62rem;color:var(--text-faint);white-space:nowrap;display:flex;align-items:center;gap:8px}
+.status-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* PAGES */
+.page{display:none;padding:28px 24px 64px;max-width:1060px;position:relative;z-index:1;animation:fadein .2s ease}
+.page.active{display:block}
+@keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:.62rem;color:var(--accent);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+.hero-title{font-family:var(--font-display);font-size:2.6rem;font-weight:800;line-height:1.05;letter-spacing:-1.5px;color:#fff;margin-bottom:14px}
+.hero-title .hl{color:var(--accent)}
+.hero-title .hl2{color:var(--green)}
+.hero-desc{font-size:.82rem;color:var(--text-dim);line-height:1.8;max-width:600px;margin-bottom:24px}
+.section-label{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--text-faint);padding-bottom:10px;border-bottom:1px solid var(--border);margin-bottom:18px;font-weight:700}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:18px 20px}
+.card:hover{border-color:var(--border2)}
+.card-label{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-faint);margin-bottom:6px;font-weight:700}
+.card-title{font-family:var(--font-display);font-size:.95rem;font-weight:700;color:#fff;margin-bottom:6px}
+.card-body{font-size:.75rem;color:var(--text-dim);line-height:1.7}
+.card-body code{font-family:var(--font-mono);font-size:.7rem;background:var(--surface3);color:var(--accent);padding:1px 5px;border-radius:3px}
+
+/* GRIDS */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+
+/* STAT CARDS */
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:1.8rem;font-weight:800;color:#fff;line-height:1}
+.stat-num.accent{color:var(--accent)}
+.stat-num.green{color:var(--green)}
+.stat-num.amber{color:var(--amber)}
+.stat-label{font-size:.6rem;color:var(--text-dim);margin-top:4px;letter-spacing:.5px}
+
+/* TAGS / PILLS */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:3px;font-size:.62rem;font-weight:700;letter-spacing:.3px}
+.tag-cyan{background:rgba(0,229,255,.1);color:var(--accent);border:1px solid rgba(0,229,255,.2)}
+.tag-green{background:rgba(0,255,157,.08);color:var(--green);border:1px solid rgba(0,255,157,.2)}
+.tag-amber{background:rgba(255,179,0,.1);color:var(--amber);border:1px solid rgba(255,179,0,.2)}
+.tag-red{background:rgba(255,77,109,.1);color:var(--red);border:1px solid rgba(255,77,109,.2)}
+.tag-purple{background:rgba(179,136,255,.1);color:var(--purple);border:1px solid rgba(179,136,255,.2)}
+.tag-dim{background:var(--surface2);color:var(--text-dim);border:1px solid var(--border)}
+
+/* PRIORITY CHIPS */
+.priority{display:inline-flex;padding:2px 8px;border-radius:2px;font-size:.58rem;font-weight:700;letter-spacing:.5px}
+.p0{background:rgba(255,77,109,.15);color:var(--red)}
+.p1{background:rgba(255,179,0,.12);color:var(--amber)}
+.p2{background:rgba(0,255,157,.08);color:var(--green)}
+
+/* FEATURE TABLE */
+.ftable{width:100%;border-collapse:collapse;font-size:.75rem}
+.ftable th{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);padding:8px 12px;border-bottom:1px solid var(--border);text-align:left;background:var(--surface);font-weight:700}
+.ftable td{padding:10px 12px;border-bottom:1px solid var(--border);color:var(--text-dim);vertical-align:top}
+.ftable tr:last-child td{border-bottom:none}
+.ftable tr:hover td{background:var(--surface);color:var(--text)}
+.ftable td:first-child{color:var(--text);font-weight:700}
+
+/* PHASE BLOCKS */
+.phase-block{margin-bottom:28px}
+.phase-header{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.phase-line{height:2px;width:32px;border-radius:1px;flex-shrink:0}
+.phase-meta{}
+.phase-tag{font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);font-weight:700}
+.phase-title{font-family:var(--font-display);font-size:1rem;font-weight:700;color:#fff}
+.phase-sub{font-size:.72rem;color:var(--text-dim);margin-top:2px}
+
+/* FEATURE LIST */
+.feature-list{display:flex;flex-direction:column;gap:8px}
+.feature-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:12px 16px;display:flex;align-items:flex-start;gap:12px;transition:border-color .15s}
+.feature-item:hover{border-color:var(--border2)}
+.fi-num{font-size:.65rem;font-weight:700;color:var(--text-faint);min-width:20px;padding-top:1px}
+.fi-content{flex:1}
+.fi-title{font-size:.82rem;font-weight:700;color:#fff;margin-bottom:3px}
+.fi-desc{font-size:.72rem;color:var(--text-dim);line-height:1.6}
+.fi-meta{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+
+/* OVERLAP */
+.overlap-map{display:grid;grid-template-columns:1fr auto 1fr;gap:16px;align-items:start;margin-bottom:24px}
+.overlap-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px}
+.overlap-center{display:flex;align-items:center;justify-content:center;padding-top:40px}
+.overlap-arrow{color:var(--text-faint);font-size:1.2rem}
+.ob-title{font-size:.72rem;font-weight:700;color:#fff;margin-bottom:8px}
+.ob-items{display:flex;flex-direction:column;gap:4px}
+.ob-item{font-size:.68rem;color:var(--text-dim);padding:3px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+.ob-item:last-child{border-bottom:none}
+.ob-item::before{content:'→';color:var(--text-faint);font-size:.6rem}
+.shared-zone{background:rgba(0,229,255,.04);border:1px solid rgba(0,229,255,.15);border-radius:var(--r-lg);padding:16px;text-align:center}
+.shared-label{font-size:.6rem;letter-spacing:1.5px;color:var(--accent);text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.shared-items{display:flex;flex-direction:column;gap:6px}
+.shared-item{font-size:.68rem;color:var(--text-dim);padding:4px 8px;background:rgba(0,229,255,.06);border-radius:3px}
+
+/* CODE BLOCK */
+.codeblock{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;font-family:var(--font-mono);font-size:.72rem;line-height:1.7;color:#8aaabf;overflow-x:auto;margin:12px 0}
+.codeblock .kw{color:var(--accent)}
+.codeblock .str{color:var(--green)}
+.codeblock .num{color:var(--amber)}
+.codeblock .cm{color:var(--text-faint)}
+.codeblock .fn{color:var(--purple)}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:6px}
+.check-item{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r);cursor:pointer;transition:border-color .15s}
+.check-item:hover{border-color:var(--border2)}
+.check-box{width:15px;height:15px;border:1.5px solid var(--text-faint);border-radius:2px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:.55rem;transition:all .15s}
+.check-item.done .check-box{background:var(--green);border-color:var(--green);color:#000}
+.check-item.done .check-text{color:var(--text-dim);text-decoration:line-through}
+.check-text{font-size:.75rem;color:var(--text);flex:1;line-height:1.5}
+.check-right{margin-left:auto;display:flex;align-items:center;gap:6px}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);margin:24px 0}
+
+/* CALLOUT */
+.callout{border-left:3px solid var(--accent);background:rgba(0,229,255,.04);padding:14px 16px;border-radius:0 var(--r) var(--r) 0;margin:16px 0}
+.callout-green{border-left-color:var(--green);background:rgba(0,255,157,.04)}
+.callout-amber{border-left-color:var(--amber);background:rgba(255,179,0,.04)}
+.callout p{font-size:.75rem;color:var(--text-dim);line-height:1.7}
+.callout p strong{color:var(--text)}
+
+/* TIMELINE */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:100px 1fr;gap:0;border-left:none}
+.tl-item:not(:last-child) .tl-label,.tl-item:not(:last-child) .tl-content{border-bottom:1px solid var(--border)}
+.tl-label{background:var(--surface);padding:12px 14px;display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:center;border-right:1px solid var(--border)}
+.tl-week{font-size:.72rem;font-weight:700;color:#fff}
+.tl-date{font-size:.6rem;color:var(--text-faint)}
+.tl-content{padding:10px 14px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tl-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:.65rem;font-weight:700;cursor:default}
+.tl-github{background:rgba(0,255,157,.08);color:var(--green);border:1px solid rgba(0,255,157,.15)}
+.tl-site{background:rgba(0,229,255,.08);color:var(--accent);border:1px solid rgba(0,229,255,.15)}
+.tl-content-tag{background:rgba(179,136,255,.08);color:var(--purple);border:1px solid rgba(179,136,255,.15)}
+.tl-milestone{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:3px;font-size:.65rem;font-weight:700;border:1.5px solid var(--green);color:var(--green)}
+.tl-wrapper{border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden}
+
+@media(max-width:700px){
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .overlap-map{grid-template-columns:1fr}
+  .hero-title{font-size:1.8rem}
+  .tl-item{grid-template-columns:1fr}
+  .tl-label{border-right:none;border-top:1px solid var(--border)}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-brand-text">can<span>I</span>runthis<span>.ai</span></div>
+    <span class="nav-badge">v0.1 SPEC</span>
+  </div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="switchTab('overview')">Overview</button>
+    <button class="nav-tab" onclick="switchTab('product')">Product</button>
+    <button class="nav-tab" onclick="switchTab('ecosystem')">Ecosystem</button>
+    <button class="nav-tab" onclick="switchTab('build')">Build Plan</button>
+    <button class="nav-tab" onclick="switchTab('checklist')">Checklist</button>
+  </div>
+  <div class="nav-right">
+    <span class="status-dot"></span>
+    <span>not live yet · @geniusyinka</span>
+  </div>
+</nav>
+
+<!-- ======= OVERVIEW ======= -->
+<div id="page-overview" class="page active">
+
+  <div class="eyebrow">Product Overview · Updated Apr 2026</div>
+  <h1 class="hero-title">The place where devs find out<br>if they can <span class="hl">run a model</span> — and<br>whether it's worth <span class="hl2">running at all</span>.</h1>
+  <p class="hero-desc">canIrunthis.ai started as a hardware compatibility checker. It's now the platform hub that connects your YouTube comparison content, the HarnessMark eval framework, and a community of local inference builders — all in one place.</p>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px">
+    <span class="tag tag-cyan">Hardware checker</span>
+    <span class="tag tag-green">Reverse model lookup</span>
+    <span class="tag tag-purple">HarnessMark results DB</span>
+    <span class="tag tag-amber">Model comparisons</span>
+    <span class="tag tag-dim">Community benchmarks</span>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:28px">
+    <div class="stat-card"><div class="stat-num accent">3</div><div class="stat-label">product surfaces</div></div>
+    <div class="stat-card"><div class="stat-num green">150+</div><div class="stat-label">models to cover v1</div></div>
+    <div class="stat-card"><div class="stat-num amber">12</div><div class="stat-label">hardware presets</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--purple)">1</div><div class="stat-label">eval framework tied in</div></div>
+  </div>
+
+  <div class="section-label">Origin</div>
+  <div class="callout" style="margin-bottom:20px">
+    <p>First discussed January 2026 in <strong>https://claude.ai/chat/4ad18aac</strong> — you'd just got your Mac Mini M4 Pro 64GB and kept having to manually figure out what models would fit. The idea: a web app where you select your hardware and instantly see everything you can run, ranked by fit. The <strong>reverse lookup</strong> ("show me all models I can run at 20+ tok/s") was identified as the killer feature nobody had built properly.</p>
+  </div>
+
+  <div class="section-label">The two-sentence pitch</div>
+  <div class="callout callout-green">
+    <p><strong>For the local inference crowd:</strong> pick your hardware, see every model you can run — with real speed estimates, quantization options, and one-click Ollama commands.</p>
+  </div>
+  <div class="callout callout-amber" style="margin-top:8px">
+    <p><strong>For the serious eval crowd:</strong> see which models actually perform well on real tasks, how their scores change depending on harness config, and watch video breakdowns for every model you're considering.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">What makes this different from existing tools</div>
+  <table class="ftable">
+    <thead>
+      <tr><th>Tool</th><th>What it does</th><th>What's missing</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>ApXML VRAM Calculator</td><td>VRAM estimates for NVIDIA + Apple Silicon</td><td>No reverse lookup · no community data · no eval scores</td></tr>
+      <tr><td>gpu_poor (rahulschand)</td><td>GPU memory estimates</td><td>Poor Apple Silicon support · CLI-only feel</td></tr>
+      <tr><td>llmfit</td><td>Terminal tool, scores 157 models for your hardware</td><td>CLI only · no web UI · no harness-adjusted scores</td></tr>
+      <tr><td>caniusellm.com</td><td>Web-based hardware check</td><td>Narrow model list · no reverse lookup · no video content</td></tr>
+      <tr><td>LM Studio</td><td>Built-in compatibility guess</td><td>App-locked · no cross-model comparison · no eval data</td></tr>
+      <tr><td style="color:var(--accent)">canIrunthis.ai</td><td style="color:var(--green)">All of the above + eval scores + video explainers + harness-adjusted rankings</td><td style="color:var(--text-faint)">Not built yet</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- ======= PRODUCT ======= -->
+<div id="page-product" class="page">
+
+  <div class="eyebrow">Product Surfaces</div>
+  <h1 class="hero-title" style="font-size:1.8rem">Three surfaces.<br>One <span class="hl">coherent tool</span>.</h1>
+
+  <div class="divider"></div>
+
+  <!-- SURFACE 1 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--accent)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Surface 01 · Build first</div>
+        <div class="phase-title">Hardware Compatibility Checker</div>
+        <div class="phase-sub">The original Jan 2026 concept. The anchor feature.</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-label">Core UX flow</div>
+        <div class="card-body">
+          1. Select hardware preset (or enter custom specs)<br>
+          2. See all models that fit — sorted by best fit, largest, or fastest<br>
+          3. Per model: memory at Q4/Q8/FP16, estimated tok/s, Ollama command<br>
+          4. Filter by use case: coding · reasoning · chat · long ctx
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">The killer feature</div>
+        <div class="card-title">Reverse lookup</div>
+        <div class="card-body">
+          Nobody asks "can I run Qwen3.5-72B?" — they ask <strong style="color:var(--text)">"what's the best model I can run right now?"</strong><br><br>
+          This is the UX inversion that makes canIrunthis.ai genuinely useful vs every other calculator that requires you to already know the model name.
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Hardware presets (v1 — 12 presets)</div>
+    <table class="ftable" style="margin-bottom:20px">
+      <thead><tr><th>Preset</th><th>RAM</th><th>Memory BW</th><th>Max model (Q4)</th></tr></thead>
+      <tbody>
+        <tr><td>Mac Mini M4 Pro 64GB</td><td>64GB unified</td><td>~273 GB/s</td><td>~100B Q4</td></tr>
+        <tr><td>Mac Mini M4 24GB</td><td>24GB unified</td><td>~120 GB/s</td><td>~32B Q4</td></tr>
+        <tr><td>MacBook Air M3 16GB</td><td>16GB unified</td><td>~100 GB/s</td><td>~13B Q4</td></tr>
+        <tr><td>Mac Studio M3 Ultra 192GB</td><td>192GB unified</td><td>~800 GB/s</td><td>~300B+ Q4</td></tr>
+        <tr><td>RTX 4090 (24GB VRAM)</td><td>24GB VRAM</td><td>1008 GB/s</td><td>~32B Q4</td></tr>
+        <tr><td>RTX 3090 (24GB VRAM)</td><td>24GB VRAM</td><td>936 GB/s</td><td>~32B Q4</td></tr>
+        <tr><td>RTX 4070 Ti (12GB VRAM)</td><td>12GB VRAM</td><td>504 GB/s</td><td>~13B Q4</td></tr>
+        <tr><td>Raspberry Pi 5 16GB</td><td>16GB RAM</td><td>~17 GB/s</td><td>~7B Q4 (slow)</td></tr>
+        <tr><td>Windows PC — 32GB RAM, no GPU</td><td>32GB system</td><td>~50 GB/s</td><td>~13B Q4 (CPU)</td></tr>
+        <tr><td>Windows PC — 64GB RAM, no GPU</td><td>64GB system</td><td>~50 GB/s</td><td>~32B Q4 (CPU)</td></tr>
+        <tr><td>Linux server — A100 40GB</td><td>40GB HBM2</td><td>1555 GB/s</td><td>~65B Q4</td></tr>
+        <tr><td>Custom</td><td>user input</td><td>user input</td><td>calculated</td></tr>
+      </tbody>
+    </table>
+
+    <div class="section-label">Memory calculation formula</div>
+    <div class="codeblock">
+<span class="cm">// core memory formula (from Jan 2026 spec)</span>
+<span class="kw">function</span> <span class="fn">calcMemoryGB</span>(params_B, quant_bits, ctx_tokens = 4096) {
+  <span class="kw">const</span> weights_gb = (params_B * quant_bits) / <span class="num">8</span>;
+  <span class="kw">const</span> kv_cache  = (ctx_tokens * params_B * <span class="num">2</span> * <span class="num">2</span>) / (<span class="num">1024</span> ** <span class="num">3</span>);
+  <span class="kw">const</span> overhead  = <span class="num">0.5</span>; <span class="cm">// runtime overhead GB</span>
+  <span class="kw">return</span> weights_gb + kv_cache + overhead;
+}
+
+<span class="cm">// speed estimate from memory bandwidth</span>
+<span class="kw">function</span> <span class="fn">estimateTokPerSec</span>(params_B, quant_bits, mem_bw_GBs) {
+  <span class="kw">const</span> bytes_per_token = params_B * (quant_bits / <span class="num">8</span>) * <span class="num">1e9</span>;
+  <span class="kw">return</span> (mem_bw_GBs * <span class="num">1e9</span>) / bytes_per_token;
+}
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SURFACE 2 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--purple)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Surface 02 · Build alongside HarnessMark</div>
+        <div class="phase-title">HarnessMark Results Database</div>
+        <div class="phase-sub">The thing that makes this site uniquely authoritative.</div>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-label">What it shows</div>
+        <div class="card-body">
+          Every model evaluated with HarnessMark gets a page here with:<br><br>
+          · <strong style="color:var(--text)">Raw score</strong> — performance at fixed default harness<br>
+          · <strong style="color:var(--text)">Harness-adjusted score</strong> — performance controlling for scaffold variables<br>
+          · <strong style="color:var(--text)">Harness delta</strong> — how much score changes when harness changes (the number that proves the thesis)<br>
+          · Link to the YouTube video breakdown
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Why this is a moat</div>
+        <div class="card-body">
+          No other site on the internet shows a model's score alongside its harness sensitivity. You're not competing with LMSYS or Artificial Analysis — you're doing something they explicitly don't do.<br><br>
+          The results database is also the empirical evidence base for the arXiv paper — every eval run feeds both the site and the paper.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SURFACE 3 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--amber)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Surface 03 · Grows with content</div>
+        <div class="phase-title">Model Comparison Pages</div>
+        <div class="phase-sub">Opinionated head-to-heads. Linked to YouTube. Human-curated, not benchmark soup.</div>
+      </div>
+    </div>
+    <div class="callout callout-amber">
+      <p>Each comparison page is a human-written verdict — not a leaderboard table. "Qwen3.5 vs Llama 4 for coding on Apple Silicon" is a page that says: here's the methodology, here's what I found, here's the video, here's my verdict. This is what the YouTube content becomes when it lives permanently on the web and can be found via search.</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= ECOSYSTEM ======= -->
+<div id="page-ecosystem" class="page">
+
+  <div class="eyebrow">Ecosystem Map</div>
+  <h1 class="hero-title" style="font-size:1.8rem">Everything feeds<br><span class="hl">everything else</span>.</h1>
+  <p class="hero-desc" style="margin-bottom:24px">canIrunthis.ai isn't standalone — it's the owned platform that all four channels drive traffic to and draw credibility from.</p>
+
+  <div class="section-label">How the pieces connect</div>
+
+  <div class="overlap-map" style="margin-bottom:24px">
+    <div class="overlap-box">
+      <div class="ob-title" style="color:var(--red)">YouTube @geniusyinka</div>
+      <div class="ob-items">
+        <div class="ob-item">Model comparison videos</div>
+        <div class="ob-item">HarnessMark methodology explainers</div>
+        <div class="ob-item">Local inference tutorials</div>
+        <div class="ob-item">Collab with Clouatre</div>
+        <div class="ob-item">Paper launch video</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:20px">
+      <span style="color:var(--text-faint);font-size:.7rem">drives traffic</span>
+      <span style="color:var(--accent);font-size:1.2rem">⇄</span>
+      <span style="color:var(--text-faint);font-size:.7rem">earns trust</span>
+    </div>
+    <div class="overlap-box">
+      <div class="ob-title" style="color:var(--accent)">canIrunthis.ai</div>
+      <div class="ob-items">
+        <div class="ob-item">Hardware checker + reverse lookup</div>
+        <div class="ob-item">HarnessMark results database</div>
+        <div class="ob-item">Model comparison pages</div>
+        <div class="ob-item">Video embeds per model</div>
+        <div class="ob-item">Community benchmark submissions</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:24px">
+    <div class="card" style="border-top:2px solid var(--green)">
+      <div class="card-label">HarnessMark (GitHub)</div>
+      <div class="card-title">Proof of work</div>
+      <div class="card-body">Every eval run by the framework feeds the results database on the site. The methodology doc links back to the site. Stars on GitHub = credibility for the paper and the site.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--purple)">
+      <div class="card-label">arXiv Paper</div>
+      <div class="card-title">Academic credibility</div>
+      <div class="card-body">The paper cites the site's results database as the empirical evidence. The site links to the paper as the methodology source. A preprint on arXiv is findable forever.</div>
+    </div>
+    <div class="card" style="border-top:2px solid var(--amber)">
+      <div class="card-label">Personal Blog</div>
+      <div class="card-title">SEO + depth</div>
+      <div class="card-body">Practitioner write-ups live on the blog and get syndicated to the site. Blog posts explain the "why" behind each eval result in more depth than the site allows.</div>
+    </div>
+  </div>
+
+  <div class="section-label">Relationship between LLM Judge + HarnessMark + canIrunthis.ai</div>
+  <div class="callout">
+    <p><strong>LLM Judge</strong> (the monorepo you built for YouTube benchmark videos) is the <strong>scoring infrastructure</strong> — judge-scorer Next.js app + Remotion chart component. The 0–10 scoring rubric, the challenge categories, the benchmark-data.json format are all already built.</p>
+  </div>
+  <div class="callout callout-green" style="margin-top:8px">
+    <p><strong>HarnessMark</strong> forks judge-scorer, adds a <code>harnesses/</code> config layer and a <code>harness_delta</code> field to the results schema. Same scoring infrastructure, new axis of measurement. ~60% code reuse. <strong>One weekend to adapt.</strong></p>
+  </div>
+  <div class="callout callout-amber" style="margin-top:8px">
+    <p><strong>canIrunthis.ai</strong> consumes HarnessMark's <code>benchmark-data.json</code> output and displays it alongside the hardware compatibility data. The site is the consumer of both the hardware calc and the eval results. <strong>No score data generated on the site — it's read-only from the framework.</strong></p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="section-label">Monetisation path (Q3 onwards)</div>
+  <table class="ftable">
+    <thead><tr><th>Revenue stream</th><th>What it requires</th><th>Est. timeline</th></tr></thead>
+    <tbody>
+      <tr><td>Hardware affiliate links</td><td>Recommending specific Mac / GPU configs → Amazon/Apple affiliate</td><td>Day 1 of launch</td></tr>
+      <tr><td>Sponsored model evaluations</td><td>Model labs pay for a HarnessMark eval + site page + YouTube video</td><td>After paper drops</td></tr>
+      <tr><td>canIrunthis.ai Pro tier</td><td>Advanced filters, CSV export of results, early access to new evals</td><td>Q3 2026</td></tr>
+      <tr><td>Consulting</td><td>Companies building agent pipelines want harness-aware eval methodology</td><td>Q3–Q4 2026</td></tr>
+    </tbody>
+  </table>
+
+</div>
+
+<!-- ======= BUILD PLAN ======= -->
+<div id="page-build" class="page">
+
+  <div class="eyebrow">Build Plan · Apr – Jun 2026</div>
+  <h1 class="hero-title" style="font-size:1.8rem">Ship in phases.<br><span class="hl">Each phase is usable</span>.</h1>
+
+  <div class="grid-3" style="margin-bottom:24px">
+    <div class="stat-card"><div class="stat-num accent">3</div><div class="stat-label">build phases</div></div>
+    <div class="stat-card"><div class="stat-num green">~2wk</div><div class="stat-label">to MVP (Surface 1)</div></div>
+    <div class="stat-card"><div class="stat-num amber">Jun 23</div><div class="stat-label">full launch target</div></div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--accent)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Phase 1 · Weeks 1–4 · Apr–May</div>
+        <div class="phase-title">Hardware checker MVP</div>
+        <div class="phase-sub">Static Next.js. No API calls. Just JSON + math + clean UI.</div>
+      </div>
+    </div>
+    <div class="feature-list" style="margin-bottom:16px">
+      <div class="feature-item">
+        <div class="fi-num">01</div>
+        <div class="fi-content">
+          <div class="fi-title">Hardware preset selector</div>
+          <div class="fi-desc">12 presets including your M4 Pro 64GB and Raspberry Pi 5. Custom input option. Stored in <code>hardware.json</code>.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p0">P0</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">02</div>
+        <div class="fi-content">
+          <div class="fi-title">Reverse model lookup</div>
+          <div class="fi-desc">Select hardware → see all compatible models sorted by fit. The <code>getCompatibleModels()</code> algorithm from the Jan 2026 spec.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p0">P0</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">03</div>
+        <div class="fi-content">
+          <div class="fi-title">Model cards with Ollama commands</div>
+          <div class="fi-desc">Per model: parameter count, quant options, memory at Q4/Q8, estimated tok/s, one-click copy of the Ollama run command.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p0">P0</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">04</div>
+        <div class="fi-content">
+          <div class="fi-title">Use-case filter</div>
+          <div class="fi-desc">Filter by: coding · reasoning · long context · chat · tool use. Tags stored in <code>models.json</code>.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p1">P1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">05</div>
+        <div class="fi-content">
+          <div class="fi-title">Model count: 150+ at launch</div>
+          <div class="fi-desc">Qwen family, Llama 4 family, DeepSeek V3.2, Mistral, Gemma 4, GLM 5.1, MiniMax M2.5, Phi, and others. Populated from Ollama library + HuggingFace metadata.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p1">P1</span></div>
+      </div>
+    </div>
+    <div class="codeblock">
+<span class="cm">// folder structure for MVP (Next.js App Router)</span>
+canIrunthis.ai/
+  data/
+    hardware.json     <span class="cm">// 12 presets</span>
+    models.json       <span class="cm">// 150+ models</span>
+  app/
+    page.tsx          <span class="cm">// hardware selector + model grid</span>
+    model/[slug]/
+      page.tsx        <span class="cm">// individual model detail</span>
+  lib/
+    compatibility.ts  <span class="cm">// getCompatibleModels() + memory calc</span>
+    types.ts
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--purple)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Phase 2 · Weeks 5–8 · May–Jun</div>
+        <div class="phase-title">HarnessMark results integration</div>
+        <div class="phase-sub">Import benchmark-data.json from the HarnessMark repo. Display scores alongside hardware data.</div>
+      </div>
+    </div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="fi-num">06</div>
+        <div class="fi-content">
+          <div class="fi-title">HarnessMark scores on model cards</div>
+          <div class="fi-desc">Each model card shows: raw score, harness-adjusted score, harness delta, and a link to the full eval run in the GitHub repo.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p0">P0</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">07</div>
+        <div class="fi-content">
+          <div class="fi-title">YouTube video embed</div>
+          <div class="fi-desc">Each evaluated model links to the @geniusyinka video breakdown. The site becomes the permanent home for every comparison video.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p1">P1</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">08</div>
+        <div class="fi-content">
+          <div class="fi-title">Leaderboard by harness-adjusted score</div>
+          <div class="fi-desc">A simple table: rank all evaluated models by harness-adjusted score. Filterable by task type. This is the differentiator vs every other leaderboard.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p1">P1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-header">
+      <div class="phase-line" style="background:var(--amber)"></div>
+      <div class="phase-meta">
+        <div class="phase-tag">Phase 3 · Week 11 · Jun 23</div>
+        <div class="phase-title">Full launch + community</div>
+        <div class="phase-sub">Goes live alongside the arXiv paper drop.</div>
+      </div>
+    </div>
+    <div class="feature-list">
+      <div class="feature-item">
+        <div class="fi-num">09</div>
+        <div class="fi-content">
+          <div class="fi-title">Community benchmark submissions</div>
+          <div class="fi-desc">Simple form: submit your tok/s on your hardware for a given model. Displayed as "community data" alongside calculated estimates. This is the long-term data moat.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p2">P2</span></div>
+      </div>
+      <div class="feature-item">
+        <div class="fi-num">10</div>
+        <div class="fi-content">
+          <div class="fi-title">Model comparison pages</div>
+          <div class="fi-desc">Head-to-head pages for the most common matchups from the YouTube series. Each page: methodology, results table, verdict, embedded video.</div>
+        </div>
+        <div class="fi-meta"><span class="priority p2">P2</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ======= CHECKLIST ======= -->
+<div id="page-checklist" class="page">
+
+  <div class="eyebrow">Build Checklist</div>
+  <h1 class="hero-title" style="font-size:1.8rem">Week 1 starts<br><span class="hl">right now</span>.</h1>
+
+  <div class="section-label" style="margin-top:20px">Phase 1 — MVP (this week)</div>
+  <div class="checklist" style="margin-bottom:20px" id="cl-p1">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Create GitHub repo — <code>pithoslabs/canIrunthis</code> — README with the "reverse lookup" pitch as the lede</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">today</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Scaffold Next.js App Router project — <code>npx create-next-app@latest canIrunthis --typescript --tailwind --app</code></div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 1</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Create <code>hardware.json</code> with all 12 presets including M4 Pro 64GB, Raspberry Pi 5, RTX 4090</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 1</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Create <code>models.json</code> seed with 20 popular models — Qwen 3.5, Llama 4, DeepSeek V3.2, Gemma 4, GLM 5.1, Mistral</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 1–2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Build <code>compatibility.ts</code> — <code>calcMemoryGB()</code>, <code>estimateTokPerSec()</code>, <code>getCompatibleModels()</code></div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Build hardware selector UI — dropdown of presets or custom input, updates model grid on change</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 2–3</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Build model card component — name, param count, Q4/Q8 memory, tok/s estimate, compatibility badge, Ollama command copy button</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 3</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Deploy to Vercel — get a live URL (even on a temporary domain) before end of week 1</div>
+      <div class="check-right"><span class="priority p0">P0</span><span class="tag tag-dim">day 4</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Expand <code>models.json</code> to 150+ models — pull param counts from Ollama library and apply the memory formula</div>
+      <div class="check-right"><span class="priority p1">P1</span><span class="tag tag-dim">week 2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Add use-case filter tags to model cards and implement filter UI</div>
+      <div class="check-right"><span class="priority p1">P1</span><span class="tag tag-dim">week 2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Post to r/LocalLLaMA after MVP is live — "I built the reverse model lookup tool that was missing"</div>
+      <div class="check-right"><span class="priority p1">P1</span><span class="tag tag-dim">week 2</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Phase 2 — HarnessMark integration</div>
+  <div class="checklist" style="margin-bottom:20px" id="cl-p2">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Design <code>benchmark-data.json</code> schema — the shared contract between HarnessMark output and canIrunthis.ai input</div>
+      <div class="check-right"><span class="priority p0">P0</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Add HarnessMark score fields to model cards — raw_score, harness_adjusted_score, harness_delta, eval_date</div>
+      <div class="check-right"><span class="priority p0">P0</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Build leaderboard page — models ranked by harness_adjusted_score, filterable by task type</div>
+      <div class="check-right"><span class="priority p1">P1</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Add YouTube video embed to model detail pages — link from HarnessMark results to @geniusyinka video</div>
+      <div class="check-right"><span class="priority p1">P1</span></div>
+    </div>
+  </div>
+
+  <div class="section-label">Phase 3 — Full launch (week 11)</div>
+  <div class="checklist" id="cl-p3">
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Community benchmark submission form — tok/s on your hardware for a given model, stored and displayed as "community data"</div>
+      <div class="check-right"><span class="priority p2">P2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Model comparison pages — head-to-head pages for top YouTube matchups with verdict + methodology + video embed</div>
+      <div class="check-right"><span class="priority p2">P2</span></div>
+    </div>
+    <div class="check-item" onclick="toggle(this)">
+      <div class="check-box"></div>
+      <div class="check-text">Go live on canIrunthis.ai domain — coordinate launch with arXiv paper submission (week 11, Jun 23)</div>
+      <div class="check-right"><span class="priority p0">P0</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-size:.7rem;color:var(--text-faint);text-align:center">checklist state saved to localStorage · last updated Apr 2026</div>
+
+</div>
+
+<script>
+function switchTab(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggle(el){
+  el.classList.toggle('done');
+  el.querySelector('.check-box').textContent=el.classList.contains('done')?'✓':'';
+  save();
+}
+function save(){
+  const s=[...document.querySelectorAll('.check-item')].map(e=>e.classList.contains('done'));
+  localStorage.setItem('cirti_checks',JSON.stringify(s));
+}
+function load(){
+  const s=localStorage.getItem('cirti_checks');
+  if(!s)return;
+  JSON.parse(s).forEach((v,i)=>{
+    const els=document.querySelectorAll('.check-item');
+    if(els[i]&&v){els[i].classList.add('done');els[i].querySelector('.check-box').textContent='✓';}
+  });
+}
+load();
+</script>
+</body>
+</html>

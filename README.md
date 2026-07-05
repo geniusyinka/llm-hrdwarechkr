@@ -1,4 +1,20 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+LLM Hardware Checker is a Next.js app for evaluating which local LLMs fit on a given hardware profile, with estimated throughput and compatibility ranking.
+
+It now includes an MVP backend for:
+- auth sessions
+- plan/entitlement checks
+- workspace and scenario persistence
+- deterministic recommendation generation
+
+Key docs:
+- `docs/backend-quickstart.md`
+- `docs/api-contract.md`
+- `docs/gtm-and-viability.md`
+- `db/migrations/001_init.sql`
+
+---
+
+This project is bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
 

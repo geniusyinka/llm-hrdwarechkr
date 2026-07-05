@@ -24,6 +24,10 @@
 .DS_Store
 *.pem
 
+# local JSON dev database (runtime store)
+/data/dev-db.json
+/data/dev-db.tmp.json
+
 # debug
 npm-debug.log*
 yarn-debug.log*
@@ -39,3 +43,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# screenshots / scratch images
+IMG_*.PNG
+IMG_*.png

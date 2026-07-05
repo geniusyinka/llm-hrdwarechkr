@@ -1,5 +1,5 @@
 import { CompatibleModel, HardwarePreset } from "@/lib/types";
-import { getFamilyColor, getCapabilityColor, capitalize } from "@/lib/utils";
+import { getFamilyColor, getCapabilityColor, capitalize, formatParams } from "@/lib/utils";
 import { MemoryBar } from "./MemoryBar";
 import { SpeedBadge } from "./SpeedBadge";
 import { CopyButton } from "./CopyButton";
@@ -31,20 +31,20 @@ export function ModelCard({
       {/* Header */}
       <div className="flex items-start justify-between gap-2 mb-4">
         <div>
-          <h3 className="font-semibold text-white text-lg tracking-tight">{model.name}</h3>
+          <h3 className="font-semibold text-[var(--foreground)] text-lg tracking-tight">{model.name}</h3>
           <div className="flex items-center gap-2 mt-1.5">
             <span
               className={`text-xs font-semibold px-2.5 py-1 rounded-md ${familyColors.color} ${familyColors.bgColor}`}
             >
               {model.family}
             </span>
-            <span className="text-xs text-zinc-500 font-mono">
-              {model.parametersBillions}B
+            <span className="text-xs text-[var(--muted)] font-mono">
+              {formatParams(model.parametersBillions)}
             </span>
           </div>
         </div>
         {isRecommended && (
-          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)]/40">
             Top Pick
           </span>
         )}
@@ -53,9 +53,9 @@ export function ModelCard({
       {/* Quantization info */}
       <div className="mb-4">
         <div className="flex items-center gap-2 text-sm">
-          <span className="font-mono text-zinc-300">{bestQuantization.name}</span>
-          <span className="text-zinc-600">•</span>
-          <span className="text-zinc-500 capitalize">{bestQuantization.quality.replace("-", " ")}</span>
+          <span className="font-mono text-[var(--foreground)]">{bestQuantization.name}</span>
+          <span className="text-[var(--muted-2)]">•</span>
+          <span className="text-[var(--muted)] capitalize">{bestQuantization.quality.replace("-", " ")}</span>
         </div>
       </div>
 
@@ -94,7 +94,7 @@ export function ModelCard({
 
       {/* Ollama command */}
       <div className="flex items-center gap-2 code-block rounded-lg p-2.5">
-        <code className="flex-1 text-xs text-zinc-400 truncate">
+        <code className="flex-1 text-xs text-[var(--muted)] truncate">
           {ollamaCommand}
         </code>
         <CopyButton text={ollamaCommand} />

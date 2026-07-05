@@ -138,7 +138,7 @@ export default function Home() {
 
       {/* Main content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        {/* Buyer CTA — for people who don't own the hardware yet */}
+        {/* Buyer CTA: for people who don't own the hardware yet */}
         <Link
           href="/build"
           className="group flex items-center justify-between gap-4 rounded-2xl p-5 mb-8 border border-[var(--accent)]/30 bg-[var(--accent-soft)] transition-colors hover:border-[var(--accent)]"
@@ -148,8 +148,8 @@ export default function Home() {
               Don&apos;t have the hardware yet? Start from your budget.
             </div>
             <div className="text-sm text-[var(--muted)] mt-0.5">
-              Tell us what you can spend — get the best build to run local AI,
-              with the honest cloud math.
+              Tell us what you can spend and get the best build to run local
+              AI, with the honest cloud math.
             </div>
           </div>
           <span className="shrink-0 inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)]">
@@ -335,7 +335,7 @@ export default function Home() {
                   <span>Why Bandwidth Matters</span>
                 </div>
                 <p className="text-sm text-[var(--muted)] leading-relaxed">
-                  LLM inference is <span className="text-[var(--foreground)] font-medium">memory-bound</span>.
+                  LLM inference is <span className="text-[var(--foreground)] font-medium">memory bound</span>.
                   Higher bandwidth directly translates to faster token generation,
                   making it more important than raw compute power.
                 </p>

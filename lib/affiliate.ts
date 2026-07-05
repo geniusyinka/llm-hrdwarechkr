@@ -1,7 +1,7 @@
 import { AffiliateLink } from "./types";
 
 // Affiliate tags. Set these in env (NEXT_PUBLIC_* so they reach the client).
-// Leaving them blank just yields a clean, untagged link — safe to ship.
+// Leaving them blank just yields a clean, untagged link, safe to ship.
 const AMAZON_TAG = process.env.NEXT_PUBLIC_AMAZON_TAG ?? "";
 
 // Decorate a vendor URL with the right affiliate tag.

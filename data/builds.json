@@ -11,7 +11,7 @@
       "memoryBandwidthGBs": 120,
       "type": "unified",
       "powerWatts": 35,
-      "blurb": "Cheapest real entry point. Silent, sips power, runs 7B–14B models comfortably.",
+      "blurb": "Cheapest real entry point. Silent, sips power, runs 7B to 14B models comfortably.",
       "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-mini" }
     },
     {
@@ -63,7 +63,7 @@
       "memoryBandwidthGBs": 546,
       "type": "unified",
       "powerWatts": 90,
-      "blurb": "128GB at 546 GB/s. The sweet spot for running 70B-class models on one quiet box.",
+      "blurb": "128GB at 546 GB/s. The sweet spot for running 70B class models on one quiet box.",
       "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-studio" }
     },
     {
@@ -76,7 +76,7 @@
       "memoryBandwidthGBs": 1792,
       "type": "dedicated",
       "powerWatts": 650,
-      "blurb": "1792 GB/s of GDDR7 — the fastest tokens per second you can buy in a single card.",
+      "blurb": "1792 GB/s of GDDR7, the fastest tokens per second you can buy in a single card.",
       "affiliate": { "vendor": "Amazon", "url": "https://www.amazon.com/s?k=rtx+5090" }
     },
     {
@@ -128,7 +128,7 @@
       "memoryBandwidthGBs": 1792,
       "type": "dedicated",
       "powerWatts": 1300,
-      "blurb": "64GB of the fastest VRAM made. Loud, hot, and a space heater — but seriously quick.",
+      "blurb": "64GB of the fastest VRAM made. Loud, hot, and a space heater, but seriously quick.",
       "affiliate": { "vendor": "Amazon", "url": "https://www.amazon.com/s?k=rtx+5090" }
     },
     {
@@ -154,7 +154,7 @@
       "memoryBandwidthGBs": 1792,
       "type": "dedicated",
       "powerWatts": 600,
-      "blurb": "96GB of fast VRAM on one card. No multi-GPU headaches; workstation-grade.",
+      "blurb": "96GB of fast VRAM on one card. No multi GPU headaches; workstation grade.",
       "affiliate": { "vendor": "Amazon", "url": "https://www.amazon.com/s?k=rtx+pro+6000+blackwell" }
     },
     {
@@ -180,7 +180,7 @@
       "memoryBandwidthGBs": 819,
       "type": "unified",
       "powerWatts": 180,
-      "blurb": "The most local-LLM memory per dollar at the top end. 512GB at 819 GB/s, one box.",
+      "blurb": "The most local LLM memory per dollar at the top end. 512GB at 819 GB/s, one box.",
       "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-studio" }
     },
     {
@@ -193,7 +193,7 @@
       "memoryBandwidthGBs": 819,
       "type": "unified",
       "powerWatts": 360,
-      "blurb": "Two 512GB Studios clustered over MLX for 1TB. The cheapest way to load a 1T-parameter model locally — still slow.",
+      "blurb": "Two 512GB Studios clustered over MLX for 1TB. The cheapest way to load a 1T parameter model locally, still slowly.",
       "affiliate": { "vendor": "Apple", "url": "https://www.apple.com/shop/buy-mac/mac-studio" }
     },
     {
@@ -206,7 +206,7 @@
       "memoryBandwidthGBs": 1792,
       "type": "dedicated",
       "powerWatts": 5000,
-      "blurb": "768GB of fast Blackwell VRAM across eight cards. Server-grade, loud, and a serious power draw — but genuinely quick on 700B models.",
+      "blurb": "768GB of fast Blackwell VRAM across eight cards. Server grade, loud, and a serious power draw, but genuinely quick on 700B models.",
       "affiliate": { "vendor": "Amazon", "url": "https://www.amazon.com/s?k=rtx+pro+6000+blackwell" }
     },
     {
@@ -219,7 +219,7 @@
       "memoryBandwidthGBs": 7200,
       "type": "unified",
       "powerWatts": 1800,
-      "blurb": "NVIDIA's desktop supercomputer. 784GB of coherent Grace-Blackwell memory runs frontier models without a datacenter rack.",
+      "blurb": "NVIDIA's desktop supercomputer. 784GB of coherent Grace Blackwell memory runs frontier models without a datacenter rack.",
       "affiliate": { "vendor": "NVIDIA", "url": "https://www.nvidia.com/en-us/products/workstations/dgx-station/" }
     },
     {
@@ -232,7 +232,7 @@
       "memoryBandwidthGBs": 4800,
       "type": "dedicated",
       "powerWatts": 7000,
-      "blurb": "A datacenter node. 1.1TB of HBM3e fits even a 1.6T model at Q4 — this is what frontier local actually costs.",
+      "blurb": "A datacenter node. 1.1TB of HBM3e fits even a 1.6T model at Q4. This is what frontier local actually costs.",
       "affiliate": { "vendor": "NVIDIA", "url": "https://www.nvidia.com/en-us/data-center/h200/" }
     }
   ]

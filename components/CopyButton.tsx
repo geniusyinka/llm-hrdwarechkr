@@ -19,7 +19,7 @@ export function CopyButton({ text }: CopyButtonProps) {
       toast.show("Copied to clipboard");
       setTimeout(() => setCopied(false), 2000);
     } else {
-      toast.show("Copy failed — select and copy manually");
+      toast.show("Copy failed. Select and copy manually");
     }
   };
 

@@ -17,7 +17,7 @@ export function ModelPicker({
   onSelect,
   placeholder = "Search models…",
 }: ModelPickerProps) {
-  // selectedId may be empty (no selection) — tolerate that.
+  // selectedId may be empty (no selection); tolerate that.
   const selected = models.find((m) => m.id === selectedId) ?? null;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);

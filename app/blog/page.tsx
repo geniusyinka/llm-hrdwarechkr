@@ -30,12 +30,12 @@ export default async function BlogPage() {
             Blog
           </h1>
           <p className="mt-3 text-[var(--muted)] max-w-2xl">
-            Notes on local LLMs, hardware tradeoffs, and what actually moves token-per-second numbers.
+            Notes on local LLMs, hardware tradeoffs, and what actually moves token per second numbers.
           </p>
         </header>
 
         {posts.length === 0 ? (
-          <p className="text-[var(--muted)] italic">— No posts yet.</p>
+          <p className="text-[var(--muted)] italic">No posts yet.</p>
         ) : (
           <ul className="divide-y divide-[var(--rule)]">
             {posts.map((post) => (

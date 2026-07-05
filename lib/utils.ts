@@ -33,7 +33,7 @@ export function formatSpeed(tps: number): string {
   return `${tps.toFixed(1)} t/s`;
 }
 
-// Speed tier display info — editorial: typographic, single accent for fast.
+// Speed tier display info. Editorial: typographic, single accent for fast.
 export function getSpeedTierInfo(tier: SpeedTier): {
   label: string;
   color: string;
@@ -51,7 +51,7 @@ export function getSpeedTierInfo(tier: SpeedTier): {
   }
 }
 
-// Family — all neutral. Differentiation belongs to typography, not color.
+// Family: all neutral. Differentiation belongs to typography, not color.
 export function getFamilyColor(_family: string): {
   color: string;
   bgColor: string;
@@ -59,7 +59,7 @@ export function getFamilyColor(_family: string): {
   return MUTED;
 }
 
-// Capability — all neutral.
+// Capability: all neutral.
 export function getCapabilityColor(_capability: string): {
   color: string;
   bgColor: string;

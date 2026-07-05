@@ -88,7 +88,7 @@ export type WatchTier = "free" | "pro";
 export type WatchStatus = "active" | "unsubscribed";
 
 // A consumer "watch this build" signup. Intentionally decoupled from the
-// B2B users/orgs tables — these are email-only, no login.
+// B2B users/orgs tables; these are email only, no login.
 export interface WatchRecord {
   id: string;
   email: string;

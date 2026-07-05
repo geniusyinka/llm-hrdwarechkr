@@ -7,6 +7,6 @@ export const alt = "Best local AI hardware for your budget";
 export default function Image() {
   return renderOgImage(
     "What Should I Buy?",
-    "Set a budget — get the best hardware to run local AI, ranked by real performance."
+    "Set a budget and get the best hardware to run local AI, ranked by real performance."
   );
 }

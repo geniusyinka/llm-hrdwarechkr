@@ -57,7 +57,7 @@ export function WatchBuild({
       <div className="mt-3 rounded-lg border border-[var(--rule)] bg-[var(--surface-sunken)] p-3 text-sm text-[var(--foreground)]">
         ✓ Watching <span className="font-medium">{buildName}</span>.
         {wantsPro
-          ? " You're on the Pro early list — we'll email you to activate."
+          ? " You're on the Pro early list. We'll email you to activate."
           : " We'll email you when a better pick appears in your budget."}
       </div>
     );
@@ -81,7 +81,7 @@ export function WatchBuild({
       className="mt-3 rounded-lg border border-[var(--rule)] bg-[var(--surface-sunken)] p-3 space-y-3"
     >
       <p className="text-sm text-[var(--muted)]">
-        Get emailed when a better-value build appears in your budget, or a part
+        Get emailed when a better value build appears in your budget, or a part
         here drops in price.
       </p>
 
@@ -103,7 +103,7 @@ export function WatchBuild({
         className="w-full input-dark rounded-lg px-3 py-2 text-sm"
       />
 
-      {/* Pro upsell — captures pay-intent before checkout exists */}
+      {/* Pro upsell: captures pay intent before checkout exists */}
       <label className="flex items-start gap-2.5 cursor-pointer rounded-lg border border-[var(--accent)]/30 bg-[var(--accent-soft)] p-2.5">
         <input
           type="checkbox"

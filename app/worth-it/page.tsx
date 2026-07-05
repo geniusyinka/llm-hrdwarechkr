@@ -118,7 +118,7 @@ export default function WorthItPage() {
           </h1>
           <p className="mt-3 text-[var(--muted)] text-lg leading-relaxed max-w-2xl">
             The honest math on buying hardware vs. paying for the cloud. Plug in
-            what you&apos;d actually run — most rigs take years to pay off, and
+            what you&apos;d actually run. Most rigs take years to pay off, and
             some never do.
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function WorthItPage() {
               >
                 {BUILD_OPTIONS.map((b) => (
                   <option key={b.id} value={b.id}>
-                    {b.name} — ${b.priceUSD.toLocaleString()}
+                    {b.name} · ${b.priceUSD.toLocaleString()}
                   </option>
                 ))}
                 <option value="custom">Custom…</option>
@@ -217,7 +217,7 @@ export default function WorthItPage() {
                 onClick={() => setS(BANTEG)}
                 className="pill rounded-lg px-3 py-1.5 text-xs"
               >
-                Load banteg&apos;s $20k / 24-7 example
+                Load banteg&apos;s $20k, 24/7 example
               </button>
               <button
                 type="button"
@@ -241,9 +241,9 @@ export default function WorthItPage() {
 
               {result.diesBeforeBreakEven && (
                 <p className="mt-3 text-sm text-[var(--muted)] leading-relaxed border-l-2 border-[var(--accent)] pl-3">
-                  At this usage it likely never pays off — consumer hardware tends
-                  to wear out within ~{HARDWARE_LIFESPAN_YEARS} years, before
-                  break-even.
+                  At this usage it likely never pays off. Consumer hardware tends
+                  to wear out within ~{HARDWARE_LIFESPAN_YEARS} years, before it
+                  ever breaks even.
                 </p>
               )}
             </div>
@@ -253,7 +253,7 @@ export default function WorthItPage() {
               <Stat label="Cloud value / mo" value={`$${Math.round(result.cloudValuePerMonth).toLocaleString()}`} />
               <Stat label="Electricity / mo" value={`$${Math.round(result.electricityPerMonth).toLocaleString()}`} />
               <Stat
-                label="Break-even vs per-token"
+                label="Years to break even"
                 value={
                   result.breakEvenYearsVsTokens === null
                     ? "never"
@@ -271,7 +271,7 @@ export default function WorthItPage() {
               </p>
               <p className="text-xs text-[var(--muted)] mt-3 leading-relaxed">
                 Or vs a flat ${s.cloudSubPerMonth}/mo plan you&apos;d pay anyway:
-                break-even in{" "}
+                you break even in{" "}
                 {result.breakEvenYearsVsSub === null
                   ? "never"
                   : `${result.breakEvenYearsVsSub.toFixed(1)} years`}
@@ -283,7 +283,7 @@ export default function WorthItPage() {
 
         <p className="mt-10 text-xs text-[var(--muted-2)] leading-relaxed">
           Estimates only. &quot;Cloud value&quot; is what the tokens you generate
-          would cost at the per-token rate; it assumes you&apos;d actually use them
+          would cost at the metered token rate; it assumes you&apos;d actually use them
           all. Local hardware can still be the right call for privacy, control, and
           offline use even when the math says cloud.
         </p>

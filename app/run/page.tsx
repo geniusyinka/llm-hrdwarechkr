@@ -19,7 +19,7 @@ const DEFAULT_MODEL = "glm-4.6";
 const CATEGORY_LABEL: Record<string, string> = {
   apple: "Apple Silicon",
   "nvidia-single": "Single GPU",
-  "nvidia-multi": "Multi-GPU",
+  "nvidia-multi": "Multi GPU",
   dgx: "DGX",
 };
 
@@ -59,8 +59,8 @@ export default function RunPage() {
           </h1>
           <p className="mt-3 text-[var(--muted)] text-lg leading-relaxed max-w-2xl">
             Pick a model. We&apos;ll show you the cheapest hardware that runs it,
-            the box we&apos;d actually recommend, and the fastest option — with
-            real token-per-second estimates.
+            the box we&apos;d actually recommend, and the fastest option, with
+            real token per second estimates.
           </p>
         </div>
 
@@ -94,8 +94,8 @@ export default function RunPage() {
             </p>
             <p className="text-sm text-[var(--muted)] mt-2 leading-relaxed">
               At {formatParams(model.parametersBillions)} parameters it needs more
-              memory than any build we list. This is a rent-in-the-cloud model, not
-              a local one.
+              memory than any build we list. This is a model you rent in the
+              cloud, not one you run at home.
             </p>
           </div>
         ) : (
@@ -150,7 +150,8 @@ export default function RunPage() {
         )}
 
         <p className="mt-10 text-xs text-[var(--muted-2)] leading-relaxed">
-          Token-per-second figures are bandwidth-based estimates, not benchmarks.
+          Token per second figures are estimates derived from memory bandwidth,
+          not benchmarks.
           &quot;Recommended&quot; means the cheapest build that runs this model at
           good quality and usable speed. Some links are affiliate links.
         </p>

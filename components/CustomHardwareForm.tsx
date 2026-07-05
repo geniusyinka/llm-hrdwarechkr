@@ -92,7 +92,7 @@ export function CustomHardwareForm({ value, onChange }: CustomHardwareFormProps)
       </div>
 
       <p className="text-xs text-[var(--muted-2)] leading-relaxed">
-        Bandwidth lives on the GPU/SoC spec sheet — e.g. RTX 4090 = 1008 GB/s, M4 Pro = 273 GB/s,
+        Bandwidth lives on the GPU/SoC spec sheet, e.g. RTX 4090 = 1008 GB/s, M4 Pro = 273 GB/s,
         M2 Ultra = 800 GB/s.
       </p>
     </div>

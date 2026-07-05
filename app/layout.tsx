@@ -45,8 +45,8 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} — ${siteTagline}`,
-    template: `%s — ${siteName}`,
+    default: `${siteName}: ${siteTagline}`,
+    template: `%s | ${siteName}`,
   },
   description: siteDescription,
   applicationName: siteName,
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName,
-    title: `${siteName} — ${siteTagline}`,
+    title: `${siteName}: ${siteTagline}`,
     description: siteDescription,
     url: siteUrl,
     locale: "en_US",

@@ -4,7 +4,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "Plans for local AI model and infrastructure decisions — Free, Pro, Team, and Enterprise.",
+    "Plans for local AI model and infrastructure decisions: Free, Pro, Team, and Enterprise.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -48,8 +48,8 @@ const plans = [
     features: [
       "Everything in Pro",
       "Shared workspaces",
-      "Role-based access control",
-      "Policy templates (privacy, low-cost, low-latency)",
+      "Access controls by role",
+      "Policy templates (privacy, low cost, low latency)",
       "Recommendation approval workflows",
       "Usage analytics dashboard",
       "Priority support and SLA target",
@@ -66,7 +66,7 @@ const plans = [
       "SSO/SAML",
       "Audit logs and retention controls",
       "Private model catalog",
-      "On-prem or VPC deployment",
+      "On premises or VPC deployment",
       "Security review and dedicated CSM",
     ],
   },
@@ -117,7 +117,7 @@ export default function PricingPage() {
           </h2>
           <p className="text-[var(--muted)] mt-4 max-w-2xl">
             Find the best model and hardware setup in minutes, forecast
-            real-world costs, and standardize decisions across your team.
+            real world costs, and standardize decisions across your team.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
@@ -172,7 +172,7 @@ export default function PricingPage() {
         </section>
 
         <section className="rounded-2xl border border-[var(--rule)] bg-[var(--surface)] p-6 mb-14">
-          <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Add-ons</h3>
+          <h3 className="text-lg font-semibold text-[var(--foreground)] mb-4">Extras</h3>
           <div className="grid gap-3 sm:grid-cols-3 text-sm">
             <div className="rounded-xl border border-[var(--rule)] p-4">
               <p className="text-[var(--muted)]">Benchmark Ingestion Pack</p>
@@ -183,7 +183,7 @@ export default function PricingPage() {
               <p className="text-[var(--foreground)] font-semibold mt-1">$99/month</p>
             </div>
             <div className="rounded-xl border border-[var(--rule)] p-4">
-              <p className="text-[var(--muted)]">White-label Reports</p>
+              <p className="text-[var(--muted)]">White label reports</p>
               <p className="text-[var(--foreground)] font-semibold mt-1">$149/month</p>
             </div>
           </div>

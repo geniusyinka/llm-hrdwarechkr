@@ -1,12 +1,12 @@
 ---
 title: "Kimi K2.6 vs GLM-5.1: I ran both for hours so you don't have to"
-description: "Two open-weight Chinese frontier models, two weeks apart, both claiming SOTA on agentic coding. Five real tasks via OpenCode, one verdict."
+description: "Two open weight Chinese frontier models, two weeks apart, both claiming SOTA on agentic coding. Five real tasks via OpenCode, one verdict."
 date: "2026-04-27"
 ---
 
-If you've been around the channel, you saw me run Kimi K2.6 against Claude Opus 4.7 last week. Kimi held its own. Opus still won, but K2.6 made it a fight, which a year ago would have been unthinkable for an open-weight model.
+If you've been around the channel, you saw me run Kimi K2.6 against Claude Opus 4.7 last week. Kimi held its own. Opus still won, but K2.6 made it a fight, which a year ago would have been unthinkable for an open weight model.
 
-So when GLM-5.1 dropped two weeks before K2.6 with that flashy "tops SWE-Bench Pro, beats GPT-5.4 and Opus 4.6" headline, the question wrote itself. Which open-weight king is actually king?
+So when GLM-5.1 dropped two weeks before K2.6 with that flashy "tops SWE-Bench Pro, beats GPT-5.4 and Opus 4.6" headline, the question wrote itself. Which open weight king is actually king?
 
 I went in expecting a close fight. Up front: I think GLM might have been nerfed, or something happened on serving. It didn't perform anywhere near where the benchmarks suggested it should. Read on, see the receipts, draw your own conclusions.
 
@@ -44,22 +44,22 @@ I went in expecting a close fight. Up front: I think GLM might have been nerfed,
     <text x="0" y="156" fill="#ddd" font-family="ui-monospace, monospace" font-size="11" text-anchor="end">SWE-Bench Pro: 58.4</text>
   </g>
   <line x1="80" y1="240" x2="720" y2="240" stroke="#2a1f17" stroke-width="1"/>
-  <text x="400" y="262" fill="#666" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle">5 prompts · OpenCode harness · one-shot</text>
+  <text x="400" y="262" fill="#666" font-family="Georgia, serif" font-style="italic" font-size="12" text-anchor="middle">5 prompts · OpenCode harness · one shot</text>
 </svg>
 </figure>
 
 ## The setup
 
 - **Harness:** OpenCode, the same harness I use day to day.
-- **Format:** One-shot. No re-rolls. What you get is what you get.
+- **Format:** One shot. No rerolls. What you get is what you get.
 - **Tests:** 5 prompts picked to stress different muscles. Physics, design fidelity, complex UI, motion graphics, layout reproduction.
 - **Spoiler:** I tried to run more tests. OpenCode + OpenRouter just refused to play nice with GLM for some of them. We work with what we got.
 
-A note on cost and speed before we dive in. GLM was consistently faster and cheaper per run than Kimi. That's worth saying out loud. **If GLM had won on quality, cost-per-quality would have been a slam dunk.** It didn't. That matters too.
+A note on cost and speed before we dive in. GLM was consistently faster and cheaper per run than Kimi. That's worth saying out loud. **If GLM had won on quality, cost per quality would have been a slam dunk.** It didn't. That matters too.
 
 ## 01. Particle fluid simulation
 
-**The prompt.** Build a particle-based fluid simulation with controls for gravity, viscosity, attract/repel, and edge containment. Should feel like fluid, not like dots flying around.
+**The prompt.** Build a particle based fluid simulation with controls for gravity, viscosity, attract/repel, and edge containment. Should feel like fluid, not like dots flying around.
 
 This is a physics test. Looks easy. Isn't. Getting particles to behave like a fluid means the model has to think about velocity damping, neighbor interactions, and how forces compose without going unstable.
 
@@ -84,9 +84,9 @@ This is a physics test. Looks easy. Isn't. Getting particles to behave like a fl
 
 **Round 1: Kimi.**
 
-## 02. NASA-style solar system mission control
+## 02. NASA style solar system mission control
 
-**The prompt.** Build a NASA-style mission control UI for a solar system. Click planets to see orbital parameters, classification, equatorial radius. Should feel like real software, not a tutorial.
+**The prompt.** Build a NASA style mission control UI for a solar system. Click planets to see orbital parameters, classification, equatorial radius. Should feel like real software, not a tutorial.
 
 I'd run this one before in the Opus comparison, so I had a strong reference point.
 
@@ -137,13 +137,13 @@ Kimi's Earth had visible continents. Not photorealistic, but you could see the *
 
 **The prompt.** Pasted a complex dashboard UI from Dribbble. "Build this." No further guidance.
 
-A layout fidelity test. Can the model look at a designed interface and reproduce its structure, hierarchy, and visual language one-shot?
+A layout fidelity test. Can the model look at a designed interface and reproduce its structure, hierarchy, and visual language in one shot?
 
 **Kimi.** Got most of it right. Messed up one section, a chart area where the styling fell apart. Layout structure was correct, color palette was close, typography was decent. That one botched section dragged the result down because dashboards are supposed to feel *whole*.
 
 **GLM.** Nailed the structure. The whole thing held together. No section blew up. It wasn't a perfect 1:1 of the Dribbble shot (neither model was) but **as a usable, functional dashboard, GLM's version shipped better**. With one more pass and a tighter prompt, you could deploy it.
 
-Kimi might have won this with a re-roll. We're not doing re-rolls. That's the deal. One shot, what you get is what you get. GLM showed up clean on the first try and that wins the round.
+Kimi might have won this with a reroll. We're not doing rerolls. That's the deal. One shot, what you get is what you get. GLM showed up clean on the first try and that wins the round.
 
 <figure>
 <svg viewBox="0 0 800 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Test 3 result: GLM wins dashboard reproduction">
@@ -164,13 +164,13 @@ Kimi might have won this with a re-roll. We're not doing re-rolls. That's the de
 
 **The prompt.** Build a Remotion component with a date duration display and a clean motion design.
 
-I've said this before and I'll say it again: **Opus owns Remotion.** Open-weight models all miss something with motion graphics. They land somewhere between passable and fine, but never quite "yes, ship that."
+I've said this before and I'll say it again: **Opus owns Remotion.** Open weight models all miss something with motion graphics. They land somewhere between passable and fine, but never quite "yes, ship that."
 
 **Kimi and GLM.** The output was almost identical. Same date format approach. Same general design language. Same "looks fine but you wouldn't put it on a client deliverable" vibe. I could not pick a winner. Both showed the exact same blind spot.
 
-For comparison, when I ran this with Opus 4.7, the output was visibly different. Different date format, different design philosophy, different visual rhythm. There's something open-weight models converge on for motion design that I haven't fully figured out yet. Probably a training-data thing. Remotion tutorials online tend to look the same, and these models likely learned from the same well.
+For comparison, when I ran this with Opus 4.7, the output was visibly different. Different date format, different design philosophy, different visual rhythm. There's something open weight models converge on for motion design that I haven't fully figured out yet. Probably a training data thing. Remotion tutorials online tend to look the same, and these models likely learned from the same well.
 
-Side observation worth its own video: I want to do a dedicated Remotion comparison across all the open-weight models, Kimi vs GLM vs Qwen vs DeepSeek, to see if any of them break the convergence.
+Side observation worth its own video: I want to do a dedicated Remotion comparison across all the open weight models, Kimi vs GLM vs Qwen vs DeepSeek, to see if any of them break the convergence.
 
 <figure>
 <svg viewBox="0 0 800 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Test 4 result: tie on Remotion">
@@ -265,19 +265,19 @@ I gave GLM the benefit of the doubt on the other tests. Kimi shipped this one. G
 
 **Kimi K2.6 takes it.** Not by a small margin: three clear wins, one tie, one loss.
 
-Here's the part the score doesn't tell you: **GLM-5.1 should have been more competitive than this.** Two weeks ago it topped SWE-Bench Pro at 58.4, beating GPT-5.4, Opus 4.6, and Gemini 3.1 Pro on that benchmark. The benchmarks say frontier-class. The output, today, on these tests, did not.
+Here's the part the score doesn't tell you: **GLM-5.1 should have been more competitive than this.** Two weeks ago it topped SWE-Bench Pro at 58.4, beating GPT-5.4, Opus 4.6, and Gemini 3.1 Pro on that benchmark. The benchmarks say frontier class. The output, today, on these tests, did not.
 
 A few things could explain it.
 
-1. **The benchmarks measure a different thing.** SWE-Bench Pro tests real GitHub issue resolution. My tests are creative-execution-heavy: physics, visual richness, layout fidelity. GLM might be tuned harder for the bug-fixing direction.
-2. **Harness compatibility.** OpenCode is a Claude-Code-style harness. GLM was designed with Claude Code compatibility in mind, but maybe OpenCode's small differences cost it. The pathfinder test that just refused to run is a real signal here.
+1. **The benchmarks measure a different thing.** SWE-Bench Pro tests real GitHub issue resolution. My tests lean on creative execution: physics, visual richness, layout fidelity. GLM might be tuned harder for the bug fixing direction.
+2. **Harness compatibility.** OpenCode is a harness in the Claude Code style. GLM was designed with Claude Code compatibility in mind, but maybe OpenCode's small differences cost it. The pathfinder test that just refused to run is a real signal here.
 3. **It might have been an off day on Z.ai's serving infrastructure.** I don't know. I can only report what I saw.
 
-What I *do* know: **for day-to-day work right now, in Hermes Agent / OpenClaw / OpenCode workflows, Kimi K2.6 is my open-weight pick.** Not even close. It's faster to trust, more vivid in its outputs, and it ships when you tell it to ship.
+What I *do* know: **for day to day work right now, in Hermes Agent / OpenClaw / OpenCode workflows, Kimi K2.6 is my open weight pick.** Not even close. It's faster to trust, more vivid in its outputs, and it ships when you tell it to ship.
 
-GLM-5.1 is still a frontier-class model on paper, and I want to test it again in a different harness before I write it off. But if you're picking *one* open-weight model to put into your daily flow today, you pick Kimi.
+GLM-5.1 is still a frontier class model on paper, and I want to test it again in a different harness before I write it off. But if you're picking *one* open weight model to put into your daily flow today, you pick Kimi.
 
-<p class="pullquote">Kimi-piloted. My open-weight pick until something dethrones it.</p>
+<p class="pullquote">Kimi piloted. My open weight pick until something dethrones it.</p>
 
 ## Can you actually run either of these?
 
@@ -285,10 +285,10 @@ This is a canirunthis.ai post, so we have to ask the question.
 
 Short answer: no. Not on a normal machine.
 
-- **Kimi K2.6** is 1T total / 32B active. Even at INT4, you're looking at ~250GB on disk and a multi-GPU rig (4× H100 territory) to serve it.
+- **Kimi K2.6** is 1T total / 32B active. Even at INT4, you're looking at ~250GB on disk and a multi GPU rig (4× H100 territory) to serve it.
 - **GLM-5.1** is 744B total / 40B active. Similar deal. INT4 still puts you in serious server hardware land.
 
-For both, the realistic path is the API. K2.6 via Moonshot, GLM-5.1 via Z.ai. Both ship vLLM/SGLang support if you have the infra and need to self-host for data residency reasons, and GLM's MIT license makes that legally cleaner.
+For both, the realistic path is the API. K2.6 via Moonshot, GLM-5.1 via Z.ai. Both ship vLLM/SGLang support if you have the infra and need to self host for data residency reasons, and GLM's MIT license makes that legally cleaner.
 
 If you want to know what models *your* hardware can actually run, that's literally what canirunthis.ai is for. Plug in your specs, get an honest answer.
 
@@ -296,8 +296,8 @@ If you want to know what models *your* hardware can actually run, that's literal
 
 A few comparisons I want to run.
 
-- **The dedicated Remotion showdown.** Kimi vs GLM vs Qwen vs DeepSeek, just on motion design. Why do open-weight models converge here?
-- **Local-inference comparison.** Models that *do* fit on a Mac Mini M4 Pro. Different game, same rigor.
+- **The dedicated Remotion showdown.** Kimi vs GLM vs Qwen vs DeepSeek, just on motion design. Why do open weight models converge here?
+- **Local inference comparison.** Models that *do* fit on a Mac Mini M4 Pro. Different game, same rigor.
 - **GLM-5.1 round two.** Direct API instead of OpenRouter, fresh harness, see if today was a fluke.
 
 If there's a comparison you want to see, the YouTube version of this post is the best place to drop it.

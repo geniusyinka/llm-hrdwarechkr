@@ -4,7 +4,7 @@ import { siteName, siteUrl } from "@/lib/site";
 
 const title = "Best Local AI Hardware for Your Budget";
 const description =
-  "Set a budget and get the best hardware to run local LLMs — ranked by real performance, with the models each build runs and honest cloud break-even math.";
+  "Set a budget and get the best hardware to run local LLMs, ranked by real performance, with the models each build runs and honest math on when the cloud wins.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName,
-    title: `${title} — ${siteName}`,
+    title: `${title} | ${siteName}`,
     description,
     url: "/build",
     locale: "en_US",

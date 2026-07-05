@@ -12,7 +12,7 @@ export const maxDuration = 60;
 const builds = buildsData.builds as Build[];
 const models = modelsData.models as ModelEntry[];
 
-// Retention engine. Run on a schedule (Vercel cron) — for each active watch,
+// Retention engine. Run on a schedule (Vercel cron): for each active watch,
 // if the current best-value build in their budget differs from what they're
 // watching (and from the last thing we told them), email the upgrade.
 // This fires whenever we curate data/builds.json, no price API required (yet).

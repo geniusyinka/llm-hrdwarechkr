@@ -1,12 +1,12 @@
 ---
 title: "Kimi K2.6 vs Claude Opus 4.7"
-description: "Five identical prompts, two harnesses. A frontier closed model against an open-weight underdog."
+description: "Five identical prompts, two harnesses. A frontier closed model against an open weight underdog."
 date: "2026-04-25"
 ---
 
 Kimi K2.6 dropped two days ago and the benchmarks looked strong. I don't take benchmarks at face value. They get gamed, leaked into training, and rarely reflect the kind of work you hand a model on a Tuesday morning.
 
-So I ran it head-to-head against Claude Opus 4.7. Five identical prompts, two harnesses.
+So I ran it head to head against Claude Opus 4.7. Five identical prompts, two harnesses.
 
 K2.6 ran on **opencode** via OpenRouter. Opus 4.7 ran on **Claude Code**. These are the harnesses most people actually use, so this reflects the choice you'd make if you were picking a default for next week.
 
@@ -27,7 +27,7 @@ K2.6 ran on **opencode** via OpenRouter. Opus 4.7 ran on **Claude Code**. These 
   <line x1="40" y1="52" x2="680" y2="52" stroke="#2a2a2e" stroke-width="1"/>
   <text x="40" y="90" font-family="Inter Tight, sans-serif" font-size="14" font-weight="700" fill="#ff6b35" letter-spacing="2">KIMI K2.6</text>
   <text x="40" y="285" font-family="Inter Tight, sans-serif" font-size="170" font-weight="800" fill="url(#kimi-grad)" letter-spacing="-6">4</text>
-  <text x="40" y="320" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9f" letter-spacing="1">OPEN-WEIGHT · ~$0.40 PER RUN</text>
+  <text x="40" y="320" font-family="JetBrains Mono, monospace" font-size="11" fill="#9a9a9f" letter-spacing="1">OPEN WEIGHT · ~$0.40 PER RUN</text>
   <text x="40" y="345" font-family="JetBrains Mono, monospace" font-size="11" fill="#ff6b35" letter-spacing="2" font-weight="700">→ WINNER</text>
   <line x1="360" y1="100" x2="360" y2="320" stroke="#2a2a2e" stroke-width="1" stroke-dasharray="2,4"/>
   <text x="360" y="200" font-family="Inter Tight, sans-serif" font-size="14" font-weight="600" fill="#5a5a5f" text-anchor="middle" letter-spacing="2">VS</text>
@@ -42,7 +42,7 @@ K2.6 ran on **opencode** via OpenRouter. Opus 4.7 ran on **Claude Code**. These 
 
 Five prompts, each designed to stress a different part of the stack.
 
-A real-time canvas physics simulation: 5,000 particles, mouse interaction, sliders for viscosity and gravity. The kind of thing where you can *feel* when a model gets the math wrong.
+A live canvas physics simulation: 5,000 particles, mouse interaction, sliders for viscosity and gravity. The kind of thing where you can *feel* when a model gets the math wrong.
 
 A pathfinding race: eight algorithms running in parallel on the same grid, with an interactive maze editor. Algorithm correctness plus visual taste, in one shot.
 
@@ -50,7 +50,7 @@ A 3D solar system in Three.js: clickable planets, orbital mechanics, smooth came
 
 A Remotion explainer video about the rise of open source models: 40 seconds, 60fps, four scenes, multiple camera movements.
 
-A one-shot recreation of a SaaS dashboard from a Dribbble shot, described to both models entirely in text. No image input.
+A one shot recreation of a SaaS dashboard from a Dribbble shot, described to both models entirely in text. No image input.
 
 The full prompts are at the end.
 
@@ -75,9 +75,9 @@ The full prompts are at the end.
 
 Both models hit 60fps with 5,000 particles. Both got the physics right. Both let you crank gravity to zero and watch the particles float in a way that felt *physically believable*, not just animated.
 
-The difference was small and subjective. Opus had more particles visible at the top of the simulation and let you shift-click to repel, a small interaction detail K2.6 didn't include. K2.6's UI looked different but worked the same.
+The difference was small and subjective. Opus had more particles visible at the top of the simulation and let you shift click to repel, a small interaction detail K2.6 didn't include. K2.6's UI looked different but worked the same.
 
-I had to remind myself partway through that one of these models is **open-weight and an order of magnitude cheaper to run**. That reframes the test. When two models tie on capability, the cheaper one effectively wins. I'm scoring on output quality, not economics, so this one is a draw.
+I had to remind myself partway through that one of these models is **open weight and an order of magnitude cheaper to run**. That reframes the test. When two models tie on capability, the cheaper one effectively wins. I'm scoring on output quality, not economics, so this one is a draw.
 
 ## 02. Pathfinding race
 
@@ -100,11 +100,11 @@ I had to remind myself partway through that one of these models is **open-weight
 
 Both models implemented all eight algorithms correctly. Both let you draw walls, drop start and end points, generate random mazes, and race the algorithms. Both worked on the first try.
 
-K2.6 went with a barcode-style aesthetic I didn't expect and kind of liked. Opus played it safer.
+K2.6 went with a barcode style aesthetic I didn't expect and kind of liked. Opus played it safer.
 
 One bit of weirdness: Opus looked like it was cheating on some maze layouts. I'd block its path and it would still find a way through. Smart? Yes. Suspiciously smart when the other algorithms in the same grid were stalling out? Also yes. Not enough to swing the verdict.
 
-This one comes down to taste. Both tied on function. K2.6 one-shot it with no errors at a fraction of the price.
+This one comes down to taste. Both tied on function. K2.6 got it in one shot with no errors at a fraction of the price.
 
 ## 03. 3D solar system
 
@@ -156,7 +156,7 @@ Opus also dropped Saturn from its render. I had to scroll to find it, and when I
   </div>
 </div>
 
-This is my favorite test of the five, and the one Opus has historically dominated. Remotion is a code-driven motion graphics library. You're not generating animations so much as building them frame-precise with TypeScript, splines, springs, and timing math.
+This is my favorite test of the five, and the one Opus has historically dominated. Remotion is a code driven motion graphics library. You're not generating animations so much as building them with frame precision in TypeScript, splines, springs, and timing math.
 
 K2.6's output worked, but it wasn't impressive. I've used Remotion extensively and I know what good looks like. K2.6's was serviceable.
 
@@ -191,14 +191,14 @@ Where Opus fell apart: chart rendering was off in a few specific places. The hal
 
 Both lost points for not handling mobile responsiveness. I didn't ask for it in the prompt, so that's fair.
 
-A tough call. They both did well. The fact that **K2.6 pulled this off in one shot**, at its price point, with no follow-up corrections, gives it the round.
+A tough call. They both did well. The fact that **K2.6 pulled this off in one shot**, at its price point, with no follow up corrections, gives it the round.
 
 ## The verdict
 
 <figure>
-<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Per-prompt breakdown">
+<svg viewBox="0 0 720 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Per prompt breakdown">
   <rect x="0" y="0" width="720" height="460" fill="#141416"/>
-  <text x="40" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5a5f" letter-spacing="2">PROMPT-BY-PROMPT</text>
+  <text x="40" y="40" font-family="JetBrains Mono, monospace" font-size="11" fill="#5a5a5f" letter-spacing="2">PROMPT BY PROMPT</text>
   <line x1="40" y1="56" x2="680" y2="56" stroke="#2a2a2e" stroke-width="1"/>
   <text x="40" y="92" font-family="JetBrains Mono, monospace" font-size="10" fill="#5a5a5f" letter-spacing="2">#</text>
   <text x="80" y="92" font-family="JetBrains Mono, monospace" font-size="10" fill="#5a5a5f" letter-spacing="2">PROMPT</text>
@@ -238,9 +238,9 @@ A tough call. They both did well. The fact that **K2.6 pulled this off in one sh
 
 Kimi K2.6 is the clear winner. Two outright wins, two ties, one loss. The loss was on Remotion, the one prompt I expected Opus to dominate because it always has.
 
-The thing I keep coming back to: **Kimi K2.6 is open-weight**. Practically free, all things considered. It's not just keeping up with Opus 4.7, it's beating it on tasks where I expected the gap to be obvious. The 3D solar system is the example I'll keep telling people about. Opus gave me dots. Kimi gave me Earth.
+The thing I keep coming back to: **Kimi K2.6 is open weight**. Practically free, all things considered. It's not just keeping up with Opus 4.7, it's beating it on tasks where I expected the gap to be obvious. The 3D solar system is the example I'll keep telling people about. Opus gave me dots. Kimi gave me Earth.
 
-Will I switch defaults? For most day-to-day work, probably yes. K2.6 needs a bit more prompting care to consistently hit the bar Opus hits effortlessly, but it's not far off. The cost difference matters when you're running hundreds of generations a week.
+Will I switch defaults? For most day to day work, probably yes. K2.6 needs a bit more prompting care to consistently hit the bar Opus hits effortlessly, but it's not far off. The cost difference matters when you're running hundreds of generations a week.
 
 For motion graphics work I'm staying on Opus. That's not close.
 
@@ -248,7 +248,7 @@ For everything else, K2.6 has earned a serious look.
 
 ## What this means for local AI users
 
-K2.6 isn't a local model. At its full size you're running it through OpenRouter or one of the hosted providers. The trend it represents is the one that matters: **open-weight models are catching up faster than the closed-source roadmap admits**.
+K2.6 isn't a local model. At its full size you're running it through OpenRouter or one of the hosted providers. The trend it represents is the one that matters: **open weight models are catching up faster than the closed source roadmap admits**.
 
 Six months ago this comparison would have been a blowout. Today it's 4 to 3. A year from now the question won't be "can the open model match the frontier," it'll be "why am I still paying frontier prices."
 
@@ -327,7 +327,7 @@ If you're already running smaller models locally (Qwen, Gemma, Llama) and wonder
       <span class="prompt-title">Nexus dashboard recreation</span>
     </div>
     <div class="summary-right">
-      <span class="prompt-tag">Frontend · One-shot UI</span>
+      <span class="prompt-tag">Frontend · One shot UI</span>
       <span class="expand-label"></span>
       <span class="expand-icon">+</span>
     </div>

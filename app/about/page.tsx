@@ -6,7 +6,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "A quick compatibility check for local large language models — pick your hardware and see what fits, with honest token-per-second estimates.",
+    "A quick compatibility check for local large language models. Pick your hardware and see what fits, with honest token per second estimates.",
   alternates: { canonical: "/about" },
 };
 
@@ -26,8 +26,8 @@ export default function AboutPage() {
 
         <div className="prose">
           <p>
-            Pick a device — or plug in custom specs — and see which models fit in
-            memory, with token-per-second estimates grounded in the hardware that
+            Pick a device, or plug in custom specs, and see which models fit in
+            memory, with token per second estimates grounded in the hardware that
             actually matters: memory bandwidth.
           </p>
 
@@ -42,27 +42,27 @@ export default function AboutPage() {
           <h2>What&rsquo;s here</h2>
           <ul>
             <li>
-              <strong>Preset devices</strong> — Apple silicon and NVIDIA GPUs with
+              <strong>Preset devices:</strong> Apple silicon and NVIDIA GPUs with
               published memory and bandwidth figures.
             </li>
             <li>
-              <strong>Custom rigs</strong> — plug in any memory and bandwidth pair
+              <strong>Custom rigs:</strong> plug in any memory and bandwidth pair
               and get the same analysis.
             </li>
             <li>
-              <strong>Speed estimates</strong> — theoretical max token/sec adjusted
+              <strong>Speed estimates:</strong> theoretical max token/sec adjusted
               by a ~0.6 efficiency factor. Real numbers shift with runtime, context
               length, and batch size.
             </li>
             <li>
-              <strong>Install commands</strong> — copy the exact{" "}
+              <strong>Install commands:</strong> copy the exact{" "}
               <code>ollama run</code> command for any compatible model.
             </li>
           </ul>
 
           <h2>Caveats</h2>
           <p>
-            Estimates are not benchmarks. They&rsquo;re a first-pass filter. If a
+            Estimates are not benchmarks. They&rsquo;re a rough first filter. If a
             specific workload matters (long context, structured output, multiple
             users), run the model and measure.
           </p>

@@ -19,7 +19,7 @@ export const CLOUD_TOKEN_RATE_PER_M = 2.0;
 export const CLOUD_FLAT_SUB_PER_MONTH = 200;
 // US-ish residential electricity.
 export const ELECTRICITY_PER_KWH = 0.18;
-// People don't actually run inference 24/7 — realistic personal duty cycle.
+// People don't actually run inference 24/7; realistic personal duty cycle.
 export const REALISTIC_HOURS_PER_DAY = 4;
 
 const HOURS_PER_MONTH_247 = 24 * 30;
@@ -58,12 +58,12 @@ function pickFlagship(compatible: CompatibleModel[]): CompatibleModel | null {
 }
 
 function describeHeadroom(params: number): string {
-  if (params >= 200) return "Runs frontier-scale 200B+ models";
+  if (params >= 200) return "Runs frontier 200B+ models";
   if (params >= 100) return "Runs 100B+ models";
-  if (params >= 60) return "Runs 70B-class models";
-  if (params >= 27) return "Runs 30B-class models";
-  if (params >= 12) return "Runs 14B-class models";
-  if (params >= 6) return "Runs 7B–8B models";
+  if (params >= 60) return "Runs 70B class models";
+  if (params >= 27) return "Runs 30B class models";
+  if (params >= 12) return "Runs 14B class models";
+  if (params >= 6) return "Runs 7B to 8B models";
   return "Runs small models only";
 }
 
@@ -145,7 +145,7 @@ export function getBuildById(builds: Build[], id: string): Build | null {
   return builds.find((b) => b.id === id) ?? null;
 }
 
-// Full list of models a build can run, with per-model speed/quant — for the
+// Full list of models a build can run, with per model speed/quant, for the
 // expandable "what it runs" view.
 export function getModelsForBuild(
   build: Build,
@@ -170,7 +170,7 @@ export function getHardwareForModel(
     }
   }
 
-  // Cheapest first — so the first match of any filter is the cheapest match.
+  // Cheapest first, so the first match of any filter is the cheapest match.
   runnable.sort((a, b) => a.build.priceUSD - b.build.priceUSD);
 
   const minimum = runnable[0] ?? null;

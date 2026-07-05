@@ -17,17 +17,17 @@ const BUDGET_PRESETS = [2000, 6000, 10000, 20000];
 const MIN_BUDGET = 500;
 const MAX_BUDGET = 25000;
 
-// "Rent instead" — the honest other half of banteg's argument. These earn via
+// "Rent instead": the honest other half of banteg's argument. These earn via
 // referral codes; swap the URLs for your own tagged links.
 const CLOUD_OPTIONS: { name: string; blurb: string; url: string }[] = [
   {
     name: "RunPod",
-    blurb: "Rent an H100/5090 by the hour — pay only while you generate.",
+    blurb: "Rent an H100/5090 by the hour and pay only while you generate.",
     url: "https://www.runpod.io/",
   },
   {
     name: "Lambda",
-    blurb: "On-demand GPU cloud, no hardware to babysit.",
+    blurb: "GPU cloud on demand, no hardware to babysit.",
     url: "https://lambda.ai/",
   },
   {
@@ -43,7 +43,7 @@ export default function BuildPage() {
 
   const selectedModel = modelId ? models.find((m) => m.id === modelId) ?? null : null;
 
-  // Default mode: best-value builds in budget.
+  // Default mode: best value builds in budget.
   const valueResults = useMemo(
     () => getBuildsForBudget(budget, builds, models),
     [budget]
@@ -80,7 +80,7 @@ export default function BuildPage() {
           </h1>
           <p className="mt-3 text-[var(--muted)] text-lg leading-relaxed max-w-2xl">
             Set your budget. We rank the hardware that gives you the most usable
-            local AI for the money — and tell you honestly when the cloud is the
+            local AI for the money, and tell you honestly when the cloud is the
             smarter buy.
           </p>
         </div>
@@ -171,7 +171,7 @@ export default function BuildPage() {
             <span className="font-semibold">The honest part:</span> for most
             people, a $200/mo cloud plan delivers more intelligence per dollar
             than any rig on this page. Buy local for privacy, control, offline
-            use, or genuinely heavy daily generation — not to save money on
+            use, or genuinely heavy daily generation, not to save money on
             day one.
           </p>
         </div>
@@ -230,7 +230,7 @@ export default function BuildPage() {
 
             {valueResults.length === 0 ? (
               <div className="card rounded-2xl p-8 text-center text-[var(--muted)]">
-                Nothing real fits this budget yet. Bump it up — usable local setups
+                Nothing real fits this budget yet. Bump it up. Usable local setups
                 start around $1,000.
               </div>
             ) : (
@@ -294,9 +294,9 @@ export default function BuildPage() {
 
         <p className="mt-10 text-xs text-[var(--muted-2)] leading-relaxed">
           Prices and performance are estimates and change with the market. Some
-          links are affiliate links — buying through them supports the tool at no
-          extra cost to you. Token-per-second figures are bandwidth-based
-          approximations, not benchmarks.
+          links are affiliate links; buying through them supports the tool at no
+          extra cost to you. Token per second figures are approximations derived
+          from memory bandwidth, not benchmarks.
         </p>
       </main>
 

@@ -4,7 +4,7 @@ import { siteName, siteUrl } from "@/lib/site";
 
 const title = "Is Local AI Worth It? Cost Calculator";
 const description =
-  "Buying a GPU vs paying for the cloud — calculate the real break-even for running local LLMs, including tokens generated, electricity, and years until it pays off.";
+  "Buying a GPU vs paying for the cloud: calculate when running local LLMs really breaks even, including tokens generated, electricity, and years until it pays off.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName,
-    title: `${title} — ${siteName}`,
+    title: `${title} | ${siteName}`,
     description,
     url: "/worth-it",
     locale: "en_US",

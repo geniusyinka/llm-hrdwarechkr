@@ -98,16 +98,16 @@ export function computeWorthIt(input: WorthItInput): WorthItResult {
 
   const headline =
     verdict === "worth-it"
-      ? `Worth it — pays for itself in ${years(breakEvenYearsVsTokens)}`
+      ? `Worth it: pays for itself in ${years(breakEvenYearsVsTokens)}`
       : verdict === "marginal"
-        ? `Marginal — ${years(breakEvenYearsVsTokens)} to break even`
+        ? `Marginal: ${years(breakEvenYearsVsTokens)} to break even`
         : "The cloud wins";
 
   const usageLabel =
     hoursPerDay >= 24 ? "running 24/7" : `at ${hoursPerDay}h/day`;
   const banteg = `${money(hardwarePriceUSD)} for ${tps} t/s ${usageLabel} = ${formatTokens(
     tokensPerMonth
-  )} tokens/mo = ${money(cloudValuePerMonth)} of cloud value. Break-even: ${years(
+  )} tokens/mo = ${money(cloudValuePerMonth)} of cloud value. Break even: ${years(
     breakEvenYearsVsTokens
   )}.`;
 

@@ -7,6 +7,6 @@ export const alt = "Can I run this model locally?";
 export default function Image() {
   return renderOgImage(
     "Can I Run It?",
-    "Pick a model — see the cheapest, recommended, and fastest hardware to run it."
+    "Pick a model and see the cheapest, recommended, and fastest hardware to run it."
   );
 }

@@ -19,7 +19,7 @@ export default function EvalsPage() {
           Evals
         </h1>
         <p className="mt-4 text-[var(--muted)] italic max-w-2xl">
-          — Forthcoming.
+          Forthcoming.
         </p>
       </main>
       <SiteFooter />

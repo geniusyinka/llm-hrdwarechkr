@@ -67,7 +67,6 @@ body {
   background: var(--surface);
   border: 1px solid var(--rule);
   position: relative;
-  overflow: hidden;
 }
 
 .stat-card::before {
